@@ -43,7 +43,7 @@ How is this possible?
 
 Worldwide tracking and telemetry on a 10mW solar powered transmitter that weighs less than a sheet of paper sounds impossible, but it works for 3 reasons:
 -   **worldwide network of WSPR receivers:**  There are hundreds of radio enthusiasts globally that keep receiver/decoders running 24/7, and automatically feed the data via the internet to a central database. Specifically, the The Weak Signal Propagation Reporter Network collects specifically coded "WSPR" messages primarily for the purpose of analyzing changing RF propagation. Balloon tracking using WSPR involves "piggybacking" some additional position and telemetry data into the WSPR packets and taking advantage of the existing infrastructure.
--   **Amazing weak signal reception at the cost of bandwith:**  A WSPR balloon tracker takes a full 4 minutes to transmit less than 20 bytes of data. This allows WSPR decoders to mathematically extract usable data from nearly nonexistent signal strength.
+-   **Amazing weak signal reception at the cost of bandwidth:**  A WSPR balloon tracker takes a full 4 minutes to transmit less than 20 bytes of data. According to Claude Shannon, this low bandwidth is what allows WSPR decoders to mathematically extract usable data from nearly nonexistent signal strength.
 -   **Physics:**  Pico balloons typically float at an altitude of 7 or 8 miles, well above any obstructions. The low frequencies typically used by WSPR can easily bounce off the ionosphere giving nearly unlimited range. And even though the weight of pico balloon payloads is extremely limited, the size is not. This allows them to dangle very long (but very efficient) dipole antennas. 
 
 Features
