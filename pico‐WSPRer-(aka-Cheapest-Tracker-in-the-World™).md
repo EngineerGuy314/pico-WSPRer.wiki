@@ -27,13 +27,17 @@ Index
 
 7.  [Configuration and Use](#Configuration-and-Use)
 
-8.  [Schematics](#schematics)
+8.  [User Setup Menu](#User-Setup-Menu)
 
-9.  [Project Documentation](#project-documentation)
+9.  [Schematics](#schematics)
 
-10.  [Pictures](#Pictures)
+10.  [Project Documentation](#project-documentation)
 
-12.  [Disclaimer](#disclaimer)
+11.  [Pictures](#Pictures)
+
+12.  [optional custom PCB](#optional-custom-PCB)
+
+13.  [Disclaimer](#disclaimer)
 
 Overview
 --------
@@ -142,6 +146,10 @@ Configuration and Use
 
 10. If the pico is plugged into a computer via USB while running it will appear as a COM port and basic diagnostic messages can be viewed at 115200 baud.  The amount of messages shown depends on the Verbosity setting in the user config menu.
 
+User Setup Menu
+----------
+
+
 Schematics
 ----------
 ![pico_WSPRer_schema6](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/9ac68332-ecae-4a51-bd83-05a625c1f8df)
@@ -174,7 +182,10 @@ Typical solar powered tracker and balloon before launch. Balloon is deliberately
 ![initial spots](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/ee4be0e1-1591-4dc4-9fc2-510bcd0ae6cd)
 Global tracking with such low powered transmissions are possible thanks to the extensive network of WSPR receive stations.
 
+optional custom PCB
+----------
 
+One of the main goals of this project was 
 Disclaimer
 ----------
 
