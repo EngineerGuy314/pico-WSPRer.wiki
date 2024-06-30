@@ -185,7 +185,14 @@ Global tracking with such low powered transmissions are possible thanks to the e
 optional custom PCB
 ----------
 
-One of the main goals of this project was 
+The Goal of this project was a tracker that is not only cheap, but that the only components needed to make it were available with free overnight shipping from Amazon etc in quantities of 1. 
+
+That is still true, but a custom PCB has also been created that uses the same exact pico-WSPRer program, and keeps the minimalist RP2040/ATGM336H combo. It can be ordered relatively easily from JLCPCB. Price, including shipping and tax, was less than $14 a board (buying a quantity of 5). 
+
+The advantage of the pre-made PCB (besides less hand soldering) is that it uses a proper voltage monitoring watchdog chip, instead of the resister voltage divider. Flight test results pending!
+![layout](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/c06755bd-50f5-4deb-8000-d7ec3983b0e6)
+gerbers and BOM in the PCB folder
+
 Disclaimer
 ----------
 
