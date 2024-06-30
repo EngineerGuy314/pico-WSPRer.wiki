@@ -124,7 +124,7 @@ Operational Details
 Configuration and Use
 -----------------
 
-0. Download the PRE-COMPILED firmware by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/blob/main/build/pico-WSPRer.uf2) and then click download-raw-file. Skip to step 6 (or follow steps 1-5 to compile it yourself)
+0. Download the PRE-COMPILED firmware by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/main/build/pico-WSPRer.uf2). Skip to step 6 (or follow steps 1-5 to compile it yourself)
 
 1. Install Raspberry Pi Pico SDK. Configure environment variables. Test whether it is built successfully.
 
