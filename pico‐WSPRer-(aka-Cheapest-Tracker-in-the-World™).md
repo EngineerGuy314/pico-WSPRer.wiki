@@ -21,7 +21,7 @@ Index
 
 4.  [Hardware Requirements](#hardware-requirements)
 
-5.  [Setup and Configuration](#setup-and-configuration)
+5.  [A Note about Protocols](#A-Note-about-Protocols)
 
 6.  [Operational Details](#operational-details)
 
@@ -57,31 +57,25 @@ Features
 
 -   **Configurable Callsign and Telemetry Encoding:** Via USB and terminal program.
 
--   **Frequency Compensation:** High resolution timer and software-TCXO frequency compensation modes.
+-   **Frequency Compensation:** WSPR is very sensitive to frequency drift, and transmitters typically need a precise TCXO frequency reference. But this project implements a software based "GPS disciplined oscillator" utilizing just the Pico's onboard XTAL and the PPS pulses from the GPS receiver.
 
 Hardware Requirements
 ---------------------
+-   **Power Source**  Typical configuration is a 6 cell polycrystalline silicon solar array with at least 80mA output at 3.4V. For desktop operation the USB port on the Pico is more than adequate. Use of batteries for high altitude balloon is problematic due to the low temperatures at night.
 
--   **RP2040 Board (e.g., Raspberry Pi Pico)**
+-   **RP2040 Board (e.g., Raspberry Pi Pico)** (as of now only **genuine** Raspberry Pi Pico boards have been used succesfully in flights. The voltage regulators on the clones and smaller rp2040 boards are problematic during slow voltage rises at sunrise, but are fine for ground based AC powered applications)
 
 -   **GPS Module (e.g., ATGM336H)**
 
 -   **Half-wave Dipole Antenna for 20M**
 
--   **Voltage Divider (two resistors)**
+-   **Voltage Divider (two resistors)**  During sunrise the gradual increase of solar power can cause the RP2040 to lockup into a frozen, high current draw state. A simple voltage divider feeding the RUN input (when used with a GENUINE Pi Pico) is sufficient to prevent lockup. The custom PCB version of this project uses a watchdog monitor instead.
 
--   **MOSFET or NPN Transistor (optional)**
+-   **MOSFET or NPN Transistor (optional)** The ability of the CPU to disconnect the current draw of the GPS module until it is stable is crucial to it being able to survive gradual sunrise. Alternatively, 3 IO pins in parallel can low-side the GPS module instead. Not required for desktop operation.
 
-Setup and Configuration
+A Note about Protocols
 -----------------------
 
-1.  Download the firmware from [here](https://github.com/EngineerGuy314/pico-WSPRer/blob/main/build/pico-WSPRer.uf2).
-
-2.  Install Raspberry Pi Pico SDK and configure environment variables.
-
-3.  Clone the repository and build the project.
-
-4.  Configure your callsign and telemetry channel details using a terminal program (e.g., Putty).
 
 Operational Details
 -------------------
