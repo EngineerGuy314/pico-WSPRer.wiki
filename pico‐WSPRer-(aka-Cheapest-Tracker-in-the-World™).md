@@ -25,7 +25,7 @@ Index
 
 6.  [Operational Details](#operational-details)
 
-7.  [Quick-start Guide](#quick-start-guide)
+7.  [Configuration and Use](#Configuration-and-Use)
 
 8.  [Schematics](#schematics)
 
@@ -100,23 +100,22 @@ Operational Details
 
     -   4 blinks: GPS fix lost, but transmitting.
 
-Quick-start Guide
+Configuration and Use
 -----------------
 
-1.  Download the firmware from [here](https://github.com/EngineerGuy314/pico-WSPRer/blob/main/build/pico-WSPRer.uf2).
+0. Download the COMPILED firmware from [here](https://github.com/EngineerGuy314/pico-WSPRer/blob/main/build/pico-WSPRer.uf2). Go to https://github.com/EngineerGuy314/pico-WSPRer/blob/main/build/pico-WSPRer.uf2 and click download-raw-file. Skip to step 6 (or follow steps 1-5 to compile it yourself)
 
-2.  Install Raspberry Pi Pico SDK and configure environment variables.
+1. Install Raspberry Pi Pico SDK. Configure environment variables. Test whether it is built successfully.
 
-3.  Clone the repository and build the project.
-
-4.  Power up Pico with BOOTSEL held, copy the .uf2 file into the Pico when it shows up as a jump drive.
-
-5.  Configure your callsign and telemetry channel details using a terminal program (e.g., Putty).
-
-6.  Use the U4B and/or Zachtek protocol for telemetry transmission.
-
-7.  View diagnostic messages via USB at 115200 baud.
-
+2. git clone  https://github.com/EngineerGuy314/pico-WSPRer 
+3. cd pico-WSPRer. In defines.h you can change CPU clock frequency (#define PLL_SYS_MHZ)
+4. ./build.sh
+5. Check whether output file ./build/pico-WSPRer.uf2 appears.
+6. power up pico with BOOTSEL held, copy the .uf2 file into the Pico when it shows up as a jumpdrive.
+7. If you want to use the U4B protocol, go to https://traquito.github.io/channelmap/ to find an open channel and make note of id13 (column header), minute and lane (frequency).
+8. Connect to pico with a USB cable and a terminal program such as Putty. Hit any key to access setup menu. Configure your callsign and telemetry channel details from step 7. 
+9. You can use either one (or both) U4B and Zachtek protocol. If you only use one protocol its first message is sent on the starting-minute you enterred in step 8. If you are using both protocols, it starts the U4B messages on the starting minute, will then pause for two minutes and do the Zachtek messages (each protocol uses 4 minutes total). For Zachtek protocol (at this time) you must specify a numeric suffix that will be appended to your callsign. Enter dash (-) for the Suffix if you only want to use U4B protocol. Enter double dash (--) for Id13 if you only want to use Type3 (zachtek) protocol.
+10. If the pico is plugged into a computer via USB while running it will appear as a COM port and basic diagnostic messages can be viewed at 115200 baud.  The amount of messages shown depends on the Verbosity setting in the user config menu.
 Schematics
 ----------
 
