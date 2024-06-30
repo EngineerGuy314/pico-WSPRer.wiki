@@ -4,33 +4,45 @@ WSPR Tracker for High Altitude Balloons
 Summary
 -------
 
-This project implements an extremely low-cost WSPR tracker for High Altitude Balloons (HAB) using only an RP2040 board (such as Raspberry Pi Pico) and a cheap GPS module (e.g., ATGM336H). The RF power in the 14 MHz (20 meter) band is generated directly by the RP2040, providing approximately 10 to 20 mW of power.
+This project implements an extremely low-cost WSPR beacon for tracking GPS position and other telemetry from  High Altitude Balloons (HAB), specifically "pico balloons".
+
+What unique about this tracker is that it uses a RP2040 (Raspberry Pi Pico) to directly generate the RF signal using software trickery.
+
+Also unique to this tracker is that it requires only two common, readily available and cheap components: A Raspberry Pi Pico, and a tiny GPS module (ATGM336H, or a uBlox clone). Two resistors and some bits of wire and solder hold it together.
 
 Index
 -----
 
 1.  [Overview](#overview)
 
-2.  [Features](#features)
+2.  [How is this possible?](#How-is-this-possible?)
 
-3.  [Hardware Requirements](#hardware-requirements)
+3.  [Features](#features)
 
-4.  [Setup and Configuration](#setup-and-configuration)
+4.  [Hardware Requirements](#hardware-requirements)
 
-5.  [Operational Details](#operational-details)
+5.  [Setup and Configuration](#setup-and-configuration)
 
-6.  [Quick-start Guide](#quick-start-guide)
+6.  [Operational Details](#operational-details)
 
-7.  [Schematics](#schematics)
+7.  [Quick-start Guide](#quick-start-guide)
 
-8.  [Project Documentation](#project-documentation)
+8.  [Schematics](#schematics)
 
-9.  [Disclaimer](#disclaimer)
+9.  [Project Documentation](#project-documentation)
+
+10.  [Disclaimer](#disclaimer)
 
 Overview
 --------
 
-The WSPR tracker uses the RP2040 to generate RF power, driving two GPIO pins out of phase to feed a half-wave dipole antenna trimmed for 20M. The altitude and 6-character maidenhead grid are calculated from GPS data and transmitted along with the callsign. Solar array voltage and RP2040 temperature are also sent as telemetry.
+The WSPR tracker uses the RP2040 to generate RF power, driving two GPIO pins out of phase to feed a half-wave dipole antenna trimmed for 20M. The altitude and 6-character maidenhead grid are calculated from GPS data and transmitted along with the callsign. Solar array voltage and RP2040 temperature are also sent as telemetry. The RF power in the 14 MHz (20 meter) band generated  by the RP2040 is approximately 10 to 20 mW.
+
+How is this possible?
+--------
+
+The WSPR tracker uses the RP2040 to generate RF power, driving two GPIO pins out of phase to feed a half-wave dipole antenna trimmed for 20M. The altitude and 6-character maidenhead grid are calculated from GPS data and transmitted along with the callsign. Solar array voltage and RP2040 temperature are also sent as telemetry. The RF power in the 14 MHz (20 meter) band generated  by the RP2040 is approximately 10 to 20 mW.
+
 
 Features
 --------
