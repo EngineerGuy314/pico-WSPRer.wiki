@@ -157,26 +157,22 @@ We are documenting the code using Doxygen. Check the documentation [here](https:
 
 Pictures
 ----------
+![v2 before successful flight kc3lbr-7](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/6a0a48e6-81e2-477d-8a83-dc0bd025c36f)
+Tracker mounted beneath solar array, before first successful flight. This GPS module had a small battery and EEPROM, later version used bare module instead.
 ![after cutting](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/07774544-43b6-43c6-89e8-56013e6f962f)
 Shows ATGM336H GPS receiver and the Pi Pico board after trimming excess weight.
-
 ![on_scale](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/f15d8888-dc46-4c07-b3b2-78174d81c816)
 Completed V3 unit before flight. GPS receiver is flipped over and glued to the RP2040. Total weight including GPS antenna 3.5g.
-
-![v2 before succesful flight kc3lbr-7](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/6a0a48e6-81e2-477d-8a83-dc0bd025c36f)
-Tracker mounted beneath solar array, before first succesful flight. This GPS module had a small battery and EEPROM, later version used bare module instead.
 ![backside](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/28031904-4ab3-401c-a373-0a0426c68bf7)
-My new preffered configuration has the GPS module glued to the back of the Pico. This board was wired without a MOSFET, using 3 GPIO to directly drive the GPS.
+New proffered configuration has the GPS module glued to the back of the Pico. This board was wired without a MOSFET, using 3 GPIO to directly drive the GPS.
 ![circumnavigation plus 2 days](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/b7c0b3ba-3f2a-43de-9247-e7e59d0fdf66)
 V2 was launched and circumnavigated the world in 13 days.
 
 ![BEFORE first launch](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/f2614da2-a381-4c51-8be7-da3bd6e34af6)
-Typical solar powered tracker and balloon before launch. Balloon is deliberately under-filled with hydrogen to allow room for expansion at high altitude. 12-13km altitude is typicaly reached.
+Typical solar powered tracker and balloon before launch. Balloon is deliberately under-filled with hydrogen to allow room for expansion at high altitude. 12-13km altitude is typically reached.
 
 ![initial spots](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/ee4be0e1-1591-4dc4-9fc2-510bcd0ae6cd)
 Global tracking with such low powered transmissions are possible thanks to the extensive network of WSPR receive stations.
-
-
 
 
 Disclaimer
