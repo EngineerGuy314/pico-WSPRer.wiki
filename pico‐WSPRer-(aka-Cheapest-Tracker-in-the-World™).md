@@ -212,6 +212,8 @@ The advantage of the pre-made PCB (besides less hand soldering and slightly lowe
 gerbers and BOM are in the /PCB folder.
 Unlike a Pi Pico, there is no BOOTSEL button. You must temporarily short the BOOTSEL terminal to ground when powering up to be able to load the firmware. After loading FW and configuring callsign etc the portion of the board with the USB connector can be snapped off to save weight.
 
+Power consumption was 78mA at 3.60V transmitting into a 50 ohm load.
+
 Disclaimer
 ----------
 
