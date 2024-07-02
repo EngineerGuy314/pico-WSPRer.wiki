@@ -209,7 +209,7 @@ That is still true, but a custom PCB has also been created that uses the same ex
 The advantage of the pre-made PCB (besides less hand soldering and slightly lower payload weight) is that it uses a proper voltage monitoring watchdog chip, instead of the resister voltage divider. Flight test results pending!
 ![layout](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/c06755bd-50f5-4deb-8000-d7ec3983b0e6)
 
-gerbers and BOM in the /PCB folder
+gerbers and BOM are in the /PCB folder.
 Unlike a Pi Pico, there is no BOOTSEL button. You must temporarily short the BOOTSEL terminal to ground when powering up to be able to load the firmware. After loading FW and configuring callsign etc the portion of the board with the USB connector can be snapped off to save weight.
 
 Disclaimer
