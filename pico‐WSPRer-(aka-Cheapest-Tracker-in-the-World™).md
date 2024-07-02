@@ -153,7 +153,7 @@ If plugged into a computer while running the pico will emulate a serial port. Co
 Most of the settings are self explanatory and described in the "Configuration and Use" section above.
 - Callsign: Maximium of 6 characters. no prefixes, suffixes, or slashes allowed
 - Suffix: Enter a '-' (minus sign or dash)  to disable Zachtek mode. It will only transmit U4B protocol. To use Zachtek mode, enter a single digital numeric suffix to be appended to your callsign.
-- Id3, minute, Lane: obtained from https://traquito.github.io/channelmap/. only needed if using U4B protocol
+- Id13, minute, Lane: obtained from https://traquito.github.io/channelmap/. only needed if using U4B protocol. To disable U4B protocol (and only use Zachtek) enter a "--" (double minus) for Id13.
 - Verbosity (of debug messages on terminal): IT IS RECOMMENDED TO SET VERBOSITY TO 3 OR LOWER BEFORE FLIGHT!
   -  0: none
   -  1: temp/volts every second, message if no gps
