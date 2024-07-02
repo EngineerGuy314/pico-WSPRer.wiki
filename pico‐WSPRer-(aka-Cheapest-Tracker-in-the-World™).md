@@ -148,7 +148,24 @@ Configuration and Use
 
 User Setup Menu
 ----------
-
+If plugged into a computer while running the pico will emulate a serial port. Connect to that port with Putty, HyperTerminal etc and you will see debug messages (unless verbosity was set to zero). press any key in the terminal and you will see this screen:
+![term](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/5f8863d9-4c08-4ff6-85e8-be1ad1288806)
+Most of the settings are self explanatory and described in the "Configuration and Use" section above.
+- Callsign: Maximium of 6 characters. no prefixes, suffixes, or slashes allowed
+- Suffix: Enter a '-' (minus sign or dash)  to disable Zachtek mode. It will only transmit U4B protocol. To use Zachtek mode, enter a single digital numeric suffix to be appended to your callsign.
+- Id3, minute, Lane: obtained from https://traquito.github.io/channelmap/. only needed if using U4B protocol
+- Verbosity (of debug messages on terminal): IT IS RECOMMENDED TO SET VERBOSITY TO 3 OR LOWER BEFORE FLIGHT!
+  -  0: none
+  -  1: temp/volts every second, message if no gps
+  -  2: GPS status every second
+  -  3:          messages when a xmition started
+  -  4: x-tended messages when a xmition started 
+  -  5: dump context every 20 secs
+  -  6: show PPB every second
+  -  7: Display GxRMC and GxGGA messages
+  -  8: display ALL serial input from GPS module
+- Oscillator Off: This should be set to '1'. If set to zero, the pico will output a continous RF signal even when not actively transmitting a packet.
+- custom PCB IO mappings: Set to zero if you assemble the tracker from Pi Pico and separate GPS module, per the schematics. Set to '1' if using a custom PCB based on the gerber files in /PCB 
 
 Schematics
 ----------
