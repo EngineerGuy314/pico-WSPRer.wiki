@@ -37,7 +37,9 @@ Index
 
 12.  [optional custom PCB](#optional-custom-PCB)
 
-13.  [Disclaimer](#disclaimer)
+13.  [Extended Telemetry TELEN](#Extended-Telemetry-TELEN)
+
+14.  [Disclaimer](#disclaimer)
 
 Overview
 --------
@@ -213,6 +215,12 @@ gerbers and BOM are in the /PCB folder.
 Unlike a Pi Pico, there is no BOOTSEL button. You must temporarily short the BOOTSEL terminal to ground when powering up to be able to load the firmware. After loading FW and configuring callsign etc the portion of the board with the USB connector can be snapped off to save weight.
 
 Power consumption was 78mA at 3.60V transmitting into a 50 ohm load.
+
+Extended Telemetry TELEN
+----------
+
+stuff
+
 
 Disclaimer
 ----------
