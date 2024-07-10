@@ -219,8 +219,19 @@ Power consumption was 78mA at 3.60V transmitting into a 50 ohm load.
 Extended Telemetry TELEN
 ----------
 
-stuff
+There is an optional part of the U4B protocol that allows sending additional telemetry data, known as TELEN. 
 
+After the first two U4B packets are sent, a third packet (2 minutes long) is sent called TELEN #1, and then another 2 minute packet called TELEN #2 (if using TELEN#2 the Zachtek protocol cannot be used).
+
+Each TELEN packet contains two unsigned integers, called val1 and val2. The maximum value of val1 is about 632,000, and the max value of val2 is about 153,000.  You can set their values in main.c, around line 153. ie pWB->_txSched.TELEN[x]_val[y]= zzzzz 
+
+Future features will include pre-canned functionality for the telen values that can be set from the user config menu, without having to recompile the program. Such features will include: additional ADC inputs, higher precision positioning beyond the 6 character maidenhead locator, bitmapped GPIO inputs etc. For now, TELEN 1 and 2 are always enabled, eventually they will be optional.
+
+IMPORTANT NOTE: TELEN use occupies additional "channels"!. In the context of the U4B protocol, you reserve one of 600 "channels" that consist of a unique id13 (first and third characters of the callsign), a timeslot and frequency lane. This combination is used for the 2nd U4B packet that encodes the extra locator characters, voltage and temperature.
+
+The 3rd and 4th TELEN packets are sent with the same id13 and frequency lane as the one assigned to your channel, but obviously not in the reserved timeslot.
+
+The two additionally used channels are not even necessarily sequential. For instance, if your primary U4B transmition is using channel 463 (id13=Q3, timeslot 4) the TELEN#1 will be id13=Q3 but timeslot 6, which makes it channel 464. And then TELEN#2 will be sent on timeslot 8, which is "wrapped around" to channel 460. see https://traquito.github.io/channelmap
 
 Disclaimer
 ----------
