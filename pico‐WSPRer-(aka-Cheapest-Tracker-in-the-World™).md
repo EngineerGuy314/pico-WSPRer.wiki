@@ -25,6 +25,8 @@ Index
 
 5.  [A Note about Protocols](#A-Note-about-Protocols)
 
+5a. [Standalone Beacon Mode](#Standalone-Beacon-Mode)
+
 6.  [Operational Details](#operational-details)
 
 7.  [Configuration and Use](#Configuration-and-Use)
@@ -82,7 +84,7 @@ Hardware Requirements
 
 -   **Half-wave Dipole Antenna for 20M**
 
--   **Voltage Divider (two resistors)**  During sunrise the gradual increase of solar power can cause the RP2040 to lockup into a frozen, high current draw state. A simple voltage divider feeding the RUN input (when used with a GENUINE Pi Pico) is sufficient to prevent lockup. The custom PCB version of this project uses a watchdog monitor instead.
+-   **Voltage Divider (two resistors)**  During sunrise the gradual increase of solar power can cause the RP2040 to lockup into a frozen, high current draw state. A simple voltage divider feeding the RUN input (when used with a GENUINE Pi Pico) is sufficient to prevent lockup. The custom PCB version of this project uses a watchdog monitor instead. Not required for desktop operation.
 
 -   **MOSFET or NPN Transistor (optional)** The ability of the CPU to disconnect the current draw of the GPS module until it is stable is crucial to it being able to survive gradual sunrise. Alternatively, 3 IO pins in parallel can low-side the GPS module instead. Not required for desktop operation.
 
@@ -104,6 +106,15 @@ Each protocol has its pros and cons, and using both simultaneously covers all th
 The U4B conveys the most information, but it requires choosing an unused "channel" beforehand. You should also reserve the channel you plan to use by entering your flight details at http://lu7aa.org/wsprset.asp. Proper decoding of U4B is a little more difficult in adverse situations, because both packets must fall into the same frequency channel.
 
 The Zachtek protocol does not require any channel reservation, and is perhaps a little more robust to be decoded. But it does not include temperature or voltage readings.
+
+Standalone Beacon Mode
+-------------------
+
+This project can easily be used as a standalone WSPR beacon at a base-station or other permanent location. The design can be simplified when powered from a fixed, non-solar power supply. The resistors are not needed, nor is the MOSFET (GPS module ground can be connected directly to ground). Also, you can use any Pi Pico clone or counterfeit board, including Waveshare RP2040 Zero variants (although the LED status functionality won't work). (reminder: for actual solar powered operation only genuine Pi Pico have been shown to be reliable).
+
+Beacon mode is selected by disabling BOTH the Zachtek and U4B protocols (by entering - for suffix and -- for id13). It will do a single standard Type 1 WSPR message every 10 minutes with no suffix on the callsign, a 4 char Grid only, and a hardcoded 10dbm for the power field. Very basic operation only, no frequency hopping, no band hopping etc. 
+
+Even in beacon mode you must still have a properly wired GPS module with good access to the satellites! Without the serial data from the GPS it will not know when to begin the WSPR transmission, and without the PPS signal it will not be able to compensate for inaccuracy in the onboard crystal.
 
 Operational Details
 -------------------
@@ -221,10 +232,12 @@ Unlike a Pi Pico, there is no BOOTSEL button. You must temporarily short the BOO
 
 Power consumption was 78mA at 3.60V transmitting into a 50 ohm load.
 
+NOTE: The custom PCB uses the same exact binary as the original Pi Pico, but in the user config menu you must change "custom Pcb mode IO mappings" from 0 to 1.
+
 Extended Telemetry TELEN
 ----------
 
-There is an optional part of the U4B protocol that allows sending additional telemetry data, known as TELEN. 
+There is an optional part of the U4B protocol that allows sending additional extended telemetry data, known as TELEN. 
 
 After the first two U4B packets are sent, a third packet (2 minutes long) is sent called TELEN #1, and then another 2 minute packet called TELEN #2 (if using TELEN#2 the Zachtek protocol cannot be used).
 
@@ -236,7 +249,12 @@ IMPORTANT NOTE: TELEN use occupies additional "channels"!. In the context of the
 
 The 3rd and 4th TELEN packets are sent with the same id13 and frequency lane as the one assigned to your channel, but obviously not in the reserved timeslot.
 
-The two additionally used channels are not even necessarily sequential. For instance, if your primary U4B transmition is using channel 463 (id13=Q3, timeslot 4) the TELEN#1 will be id13=Q3 but timeslot 6, which makes it channel 464. And then TELEN#2 will be sent on timeslot 8, which is "wrapped around" to channel 460. see https://traquito.github.io/channelmap
+The two additionally used channels are not even necessarily sequential. For instance, if your primary U4B transmition is using channel 463 (id13=Q3, timeslot 4) the TELEN#1 will be id13=Q3 but timeslot 6, which makes it channel 464. And then TELEN#2 will be sent on timeslot 8, which is "wrapped around" to channel 460. see https://traquito.github.io/channelmap. 
+
+Therefore when using TELEN, choose an open channel on https://traquito.github.io/channelmap that also has the channels on the next two timeslots open!
+
+As mentioned elsewhere, it is strongly recommended to reserve your channel(s) before launch by registering your flight at http://lu7aa.org/wsprset.asp. When doing so, there is a checkbox for TELEN that you should select if using. ~~This will make https://traquito.github.io/channelmap show all three of your channels as "tracked" so others won't choose them also.~~ (pending)
+
 
 Disclaimer
 ----------
