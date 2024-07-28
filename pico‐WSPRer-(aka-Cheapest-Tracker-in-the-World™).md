@@ -243,7 +243,11 @@ After the first two U4B packets are sent, a third packet (2 minutes long) is sen
 
 Each TELEN packet contains two unsigned integers, called val1 and val2. The maximum value of val1 is about 632,000, and the max value of val2 is about 153,000.  You can set their values in main.c, around line 153. ie pWB->_txSched.TELEN[x]_val[y]= zzzzz 
 
-Future features will include pre-canned functionality for the telen values that can be set from the user config menu, without having to recompile the program. Such features will include: additional ADC inputs, higher precision positioning beyond the 6 character maidenhead locator, bitmapped GPIO inputs etc. For now, TELEN 1 and 2 are always enabled, eventually they will be optional.
+TELEN can be enabled and configured for a few pre-selected functions via the user interface:
+![t](https://github.com/user-attachments/assets/c87885ac-582a-47ff-9c16-96ce8ad7a465)
+(analog values are sent as mV, so the max value seen will be about 3300. However, if reading ADC3 (which is connected to VBAT via a 3:1 voltage divider) the reading is automatically multiplied by 3. ie a 4.5 Volt battery voltage will be read as 4500 if reading ADC3)
+
+The other two options, minutes-since-boot, and minutes-since-GPS-fix-aquired are useful for debugging flaky voltage supplies or GPS reception.
 
 IMPORTANT NOTE: TELEN use occupies additional "channels"!. In the context of the U4B protocol, you reserve one of 600 "channels" that consist of a unique id13 (first and third characters of the callsign), a timeslot and frequency lane. This combination is used for the 2nd U4B packet that encodes the extra locator characters, voltage and temperature.
 
