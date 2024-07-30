@@ -19,6 +19,8 @@ Index
 
 2.  [How is this possible?](#How-is-this-possible?)
 
+2a. [How to make a radio transmitter without a transmitter](#How-to-make-a-radio-transmitter-without-a-transmitter)
+
 3.  [Features](#features)
 
 4.  [Hardware Requirements](#hardware-requirements)
@@ -57,6 +59,9 @@ Worldwide tracking and telemetry on a 10mW solar powered transmitter that weighs
 -   **worldwide network of WSPR receivers:**  There are hundreds of radio enthusiasts globally that keep receiver/decoders running 24/7, and automatically feed the data via the internet to a central database. Specifically, the The Weak Signal Propagation Reporter Network collects specifically coded "WSPR" messages primarily for the purpose of analyzing changing RF propagation. Balloon tracking using WSPR involves "piggybacking" some additional position and telemetry data into the WSPR packets and taking advantage of the existing infrastructure.
 -   **Amazing weak signal reception at the cost of bandwidth:**  A WSPR balloon tracker takes a full 4 minutes to transmit less than 20 bytes of data. According to Claude Shannon, this low bandwidth is what allows WSPR decoders to mathematically extract usable data from nearly nonexistent signal strength.
 -   **Physics:**  Pico balloons typically float at an altitude of 7 or 8 miles, well above any obstructions. The low frequencies typically used by WSPR can easily bounce off the ionosphere giving nearly unlimited range. And even though the weight of pico balloon payloads is extremely limited, the size is not. This allows them to dangle very long (but very efficient) dipole antennas. 
+
+How to make a radio transmitter without a transmitter
+--------
 
 Features
 --------
