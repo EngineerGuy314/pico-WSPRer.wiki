@@ -17,7 +17,7 @@ Index
 
 1.  [Overview](#overview)
 
-2.  [How is this possible?](#How-is-this-possible?)
+2.  [How is this possible?](#How-is-this-possible)
 
 2a. [How to make a radio transmitter without a transmitter](#How-to-make-a-radio-transmitter-without-a-transmitter)
 
@@ -52,7 +52,7 @@ Overview
 
 The WSPR tracker uses the RP2040 to generate RF power, driving two GPIO pins out of phase to feed a half-wave dipole antenna trimmed for 20M. The altitude and 6-character maidenhead grid are calculated from GPS data and transmitted along with the callsign. Solar array voltage and RP2040 temperature are also sent as telemetry. The RF power in the 14 MHz (20 meter) band generated  by the RP2040 is approximately 10 to 20 mW.
 
-How is this possible?
+How is this possible
 --------
 
 Worldwide tracking and telemetry on a 10mW solar powered transmitter that weighs less than a sheet of paper sounds impossible, but it works for 3 reasons:
