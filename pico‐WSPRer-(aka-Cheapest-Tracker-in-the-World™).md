@@ -63,6 +63,10 @@ Worldwide tracking and telemetry on a 10mW solar powered transmitter that weighs
 How to make a radio transmitter without a transmitter
 --------
 
+Radio transmitters generate precisely modulated RF signals through complex electronics. The core novelty of this project is that that entire process is instead done in software running on a microntroller. The credit for developing that method all belongs to Roman Piksaykin, whose work at https://github.com/RPiks/pico-WSPR-tx was the initial fork and inspiration for this project.
+
+An excellent explanation of this method has been put together by Jakub Serych at https://github.com/serych/pico-WSPRer/wiki/how-does-pico-oscilator-work. Jakub has also contributed bug fixes, additional features and documentation directly to this project.
+
 Features
 --------
 
