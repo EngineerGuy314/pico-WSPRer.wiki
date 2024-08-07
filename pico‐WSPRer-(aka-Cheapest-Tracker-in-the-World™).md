@@ -138,7 +138,7 @@ Operational Details
 
     -   Blinks for ~three seconds on powerup.
 
-    -   Rapid blink until GPS comms are established.
+    -   Rapid blink until GPS serial comms are established.
 
     -   1 blink: No GPS fix, not transmitting.
 
@@ -147,6 +147,9 @@ Operational Details
     -   3 blinks: Valid GPS location, transmission in process.
 
     -   4 blinks: GPS fix lost, but transmitting.
+
+    -   "breathing" (gradual dimming of brightness):  Indicates corrupted/invalid NVRAM settings. This is normal when using a brand new Pico. Press any key in a terminal to enter user-setup menu. If no key press detected for 10 seconds, will automatically reboot and try re-loading NVRAM values.
+
 
 Configuration and Use
 -----------------
