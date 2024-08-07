@@ -168,7 +168,7 @@ Configuration and Use
 
 6. power up pico with BOOTSEL held, copy the .uf2 file into the Pico when it shows up as a jumpdrive.
 
-7. If you want to use the U4B protocol, go to https://traquito.github.io/channelmap/ to find an open channel and make note of id13 (column header), minute and lane (frequency). Before flight, make sure to register the channel(s) you will be using by entering your flight details at http://lu7aa.org/wsprset.asp
+7. If you want to use the U4B protocol, go to https://traquito.github.io/channelmap/ to find an open channel and make note of id13 (column header), minute and lane (frequency). Before flight, make sure to register the channel(s) you will be using by entering your flight details at http://lu7aa.org/wsprset.asp. _Here's a hint to save you some grief: the "minute" you see in the traquito channelmap is the minute the 1st packet is transmitted, and is the value you enter in the pico-WSPRer setup menu. But, when you register your flight on lu7aa.org, the "minute" you must enter there is the minute of the 2nd packet. ie you select a channel with minute '4', so you enter '4' in the user setup menu, but you must enter a '6' in lu7aa. The reason for this is... to keep your life more interesting?_
 
 8. Connect to pico with a USB cable and a terminal program such as Putty. Hit any key to access setup menu. Configure your callsign and telemetry channel details from step 7. 
 
