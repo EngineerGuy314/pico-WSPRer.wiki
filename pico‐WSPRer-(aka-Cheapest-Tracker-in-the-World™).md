@@ -196,6 +196,7 @@ Most of the settings are self explanatory and described in the "Configuration an
   -  8: display ALL serial input from GPS module
 - Oscillator Off: This should be set to '1'. If set to zero, the pico will output a continous RF signal even when not actively transmitting a packet.
 - custom PCB IO mappings: Set to zero if you assemble the tracker from Pi Pico and separate GPS module, per the schematics. Set to '1' if using a custom PCB based on the gerber files in /PCB 
+- Battery (low power) mode: If set to '1' it will transmit only once per hour, and spend the rest of the time in sleep mode (with RTC still enabled). Current draw is about 7mA in Rp2040 sleep mode with RTC. Can't do better without an external interrupt source...
 
 Schematics
 ----------
