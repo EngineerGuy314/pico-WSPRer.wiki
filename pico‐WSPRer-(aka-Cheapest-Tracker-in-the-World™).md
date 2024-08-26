@@ -156,9 +156,11 @@ Download FW or Compile it Yourself
 
 0. Download the PRE-COMPILED firmware by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/main/build/pico-WSPRer.uf2). Skip to step 6 (or follow steps 1-5 to compile it yourself)
 
-1. Install Raspberry Pi Pico SDK. Configure environment variables. Test whether it is built successfully.
+1a. Install Raspberry Pi Pico SDK. Configure environment variables. Test whether it is built successfully.
 
 1b. You must also install "pico extras":  git clone https://github.com/raspberrypi/pico-extras
+
+1c. after installing pico-extras, go into the pico-sdk directory and do this: git submodule update --init
 
 2. Clone this repository: git clone  https://github.com/EngineerGuy314/pico-WSPRer 
 
