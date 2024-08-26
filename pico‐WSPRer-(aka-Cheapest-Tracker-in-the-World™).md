@@ -31,7 +31,7 @@ Index
 
 6.  [Operational Details](#operational-details)
 
-7.  [Configuration and Use](#Configuration-and-Use)
+7.  [Download FW or Compile it Yourself](#Download-FW-or-Compile-it-Yourself)
 
 8.  [User Setup Menu](#User-Setup-Menu)
 
@@ -151,16 +151,18 @@ Operational Details
     -   "breathing" (gradual dimming of brightness):  Indicates corrupted/invalid NVRAM settings. This is normal when using a brand new Pico. Press any key in a terminal to enter user-setup menu. If no key press detected for 10 seconds, will automatically reboot and try re-loading NVRAM values.
 
 
-Configuration and Use
+Download FW or Compile it Yourself
 -----------------
 
 0. Download the PRE-COMPILED firmware by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/main/build/pico-WSPRer.uf2). Skip to step 6 (or follow steps 1-5 to compile it yourself)
 
 1. Install Raspberry Pi Pico SDK. Configure environment variables. Test whether it is built successfully.
 
-2. git clone  https://github.com/EngineerGuy314/pico-WSPRer 
+1b. You must also install "pico extras":  git clone https://github.com/raspberrypi/pico-extras
 
-3. cd pico-WSPRer. In defines.h you can change CPU clock frequency (#define PLL_SYS_MHZ)
+2. Clone this repository: git clone  https://github.com/EngineerGuy314/pico-WSPRer 
+
+3. cd pico-WSPRer. ~~In defines.h you can change CPU clock frequency (#define PLL_SYS_MHZ)~~ not recommended
 
 4. ./build.sh
 
