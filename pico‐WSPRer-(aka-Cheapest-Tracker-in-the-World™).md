@@ -27,7 +27,7 @@ Index
 
 5.  [A Note about Protocols](#A-Note-about-Protocols)
 
-5a. [Standalone Beacon Mode](#Standalone-Beacon-Mode)
+5a. [Standalone Beacon Modes](#Standalone-Beacon-Modes)
 
 6.  [Operational Details](#operational-details)
 
@@ -116,12 +116,14 @@ The U4B conveys the most information, but it requires choosing an unused "channe
 
 The Zachtek protocol does not require any channel reservation, and is perhaps a little more robust to be decoded. But it does not include temperature or voltage readings.
 
-Standalone Beacon Mode
+Standalone Beacon Modes
 -------------------
 
 This project can easily be used as a standalone WSPR beacon at a base-station or other permanent location. The design can be simplified when powered from a fixed, non-solar power supply. The resistors are not needed, nor is the MOSFET (GPS module ground can be connected directly to ground). Also, you can use any Pi Pico clone or counterfeit board, including Waveshare RP2040 Zero variants (although the LED status functionality won't work). (reminder: for actual solar powered operation only genuine Pi Pico have been shown to be reliable).
 
 Beacon mode is selected by disabling BOTH the Zachtek and U4B protocols (by entering - for suffix and -- for id13). It will do a single standard Type 1 WSPR message every 10 minutes with no suffix on the callsign, a 4 char Grid only, and a hardcoded 10dbm for the power field. Very basic operation only, no frequency hopping, no band hopping etc. 
+
+Alternatively, if you enter an "X" for suffix it will do standard Type1/Type3 messaging. Unlike "Zachtek" mode, x-mode will not append a suffix to your callsign, it will not try to encode altitude into the power field, but it will do the full 6 character grid location.
 
 Even in beacon mode you must still have a properly wired GPS module with good access to the satellites! Without the serial data from the GPS it will not know when to begin the WSPR transmission, and without the PPS signal it will not be able to compensate for inaccuracy in the onboard crystal.
 
