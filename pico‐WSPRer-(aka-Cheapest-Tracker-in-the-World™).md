@@ -19,33 +19,33 @@ Index
 
 2.  [How is this possible?](#How-is-this-possible)
 
-2a. [How to make a radio transmitter without a transmitter](#How-to-make-a-radio-transmitter-without-a-transmitter)
+3. [How to make a radio transmitter without a transmitter](#How-to-make-a-radio-transmitter-without-a-transmitter)
 
-3.  [Features](#features)
+4.  [Features](#features)
 
-4.  [Hardware Requirements](#hardware-requirements)
+5.  [Hardware Requirements](#hardware-requirements)
 
-5.  [A Note about Protocols](#A-Note-about-Protocols)
+6.  [A Note about Protocols](#A-Note-about-Protocols)
 
-5a. [Standalone Beacon Modes](#Standalone-Beacon-Modes)
+7. [Standalone Beacon Modes](#Standalone-Beacon-Modes)
 
-6.  [Operational Details](#operational-details)
+8.  [Operational Details](#operational-details)
 
-7.  [Download FW or Compile it Yourself](#Download-FW-or-Compile-it-Yourself)
+9.  [Download FW or Compile it Yourself](#Download-FW-or-Compile-it-Yourself)
 
-8.  [User Setup Menu](#User-Setup-Menu)
+10.  [User Setup Menu](#User-Setup-Menu)
 
-9.  [Schematics](#schematics)
+11.  [Schematics](#schematics)
 
-10.  [Project Documentation](#project-documentation)
+12.  [Project Documentation](#project-documentation)
 
-11.  [Pictures](#Pictures)
+13.  [Pictures](#Pictures)
 
-12.  [optional custom PCB](#optional-custom-PCB)
+14.  [optional custom PCB](#optional-custom-PCB)
 
-13.  [Extended Telemetry TELEN](#Extended-Telemetry-TELEN)
+15.  [Extended Telemetry TELEN](#Extended-Telemetry-TELEN)
 
-14.  [Disclaimer](#disclaimer)
+16.  [Disclaimer](#disclaimer)
 
 Overview
 --------
@@ -250,7 +250,7 @@ The advantage of the pre-made PCB (besides less hand soldering and slightly lowe
 gerbers and BOM are in the /PCB folder.
 Unlike a Pi Pico, there is no BOOTSEL button. You must temporarily short the BOOTSEL terminal to ground when powering up to be able to load the firmware. After loading FW and configuring callsign etc the portion of the board with the USB connector can be snapped off to save weight.
 
-Power consumption was 78mA at 3.60V transmitting into a 50 ohm load.
+Power consumption was 78mA at 3.60V transmitting into a 50 ohm load. (estimated 88mA if using 4 GPIO for RF)
 
 NOTE: The custom PCB uses the same exact binary as the original Pi Pico, but in the user config menu you must change "custom Pcb mode IO mappings" from 0 to 1.
 
