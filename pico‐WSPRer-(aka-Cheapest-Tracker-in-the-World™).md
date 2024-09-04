@@ -206,10 +206,11 @@ Most of the settings are self explanatory and described in the "Configuration an
 
 Schematics
 ----------
+-   **Standard Schematic:** Low-side drives the GPS module with 3 GPIO in parallel:
 ![pico_WSPRer_schema_8_gpio](https://github.com/user-attachments/assets/7750f835-bd6e-455e-855d-245aeb9efddd)
--   **Standard Schematic:** Low-side drives the GPS module with 3 GPIO in parallel.
+
+-   **Alternative Schematic:** Uses MOSFET to low-side drive the GPS module:
 ![pico_WSPRer_schema_8_w_mosfet](https://github.com/user-attachments/assets/83aa9170-ff64-49fb-9c4d-9c140600ac05)
--   **Alternative Schematic:** Uses MOSFET to low-side drive the GPS module.
 
 Project Documentation
 ---------------------
