@@ -269,8 +269,8 @@ But TELEN can also be enabled and configured for a few pre-selected functions vi
   -  0-3: ADC0 - ADC3. 
   -  4: Minutes since boot
   -  5: Minutes since GPS fix was aquired
-  -  5-8: Dallas OneWire temperature sensors 1 - 4 (in order of serial numbers). Units are in hundredths of a degree F. Negative values denoted by a 2 in the hundreds spot example -45.32 degrees shown as 24532
-  -  9999: custom. first two digits of Telen1 val1 are cycle counter followed by hourly low (in tenths) and val2 is hourly high. Telen2 is same but daily high/low values. Values come from a single Dallas sensor
+  -  6-9: Dallas OneWire temperature sensors 1 - 4 (in order of serial numbers). Units are in hundredths of a degree F. Negative values denoted by a 2 in the hundreds spot example -45.32 degrees shown as 24532
+  -  A: custom. first two digits of Telen1 val1 are cycle counter followed by hourly low (in tenths) and val2 is hourly high. Telen2 is same but daily high/low values. Values come from a single Dallas sensor
 
 (analog values are sent as mV, so the max value seen will be about 3300. However, if reading ADC3 (which is connected to VBAT via a 3:1 voltage divider) the reading is automatically multiplied by 3. ie a 4.5 Volt battery voltage will be read as 4500 if reading ADC3)
 
