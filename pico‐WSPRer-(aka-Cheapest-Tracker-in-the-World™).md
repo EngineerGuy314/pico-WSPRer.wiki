@@ -50,12 +50,12 @@ Index
 Overview
 --------
 
-The WSPR tracker uses the RP2040 to generate RF power, driving two GPIO pins out of phase to feed a half-wave dipole antenna trimmed for 20M. The altitude and 6-character maidenhead grid are calculated from GPS data and transmitted along with the callsign. Solar array voltage and RP2040 temperature are also sent as telemetry. The RF power in the 14 MHz (20 meter) band generated  by the RP2040 is approximately 10 to 20 mW.
+The WSPR tracker uses a Raspberry Pi Pico (or RP2040) to generate RF power, driving four GPIO pins (paralleled and antiphase) to feed a half-wave dipole antenna trimmed for 20M. The altitude and 6-character maidenhead grid are calculated from GPS data and transmitted along with the callsign. Solar array voltage and RP2040 temperature are also sent as telemetry. The RF power in the 14 MHz (20 meter) band generated  by the RP2040 is approximately 20 mW.
 
 How is this possible
 --------
 
-Worldwide tracking and telemetry on a 10mW solar powered transmitter that weighs less than a sheet of paper sounds impossible, but it works for 3 reasons:
+Worldwide tracking and telemetry on a 20mW solar powered transmitter that weighs less than a sheet of paper sounds impossible, but it works for 3 reasons:
 -   **worldwide network of WSPR receivers:**  There are hundreds of radio enthusiasts globally that keep receiver/decoders running 24/7, and automatically feed the data via the internet to a central database. Specifically, the The Weak Signal Propagation Reporter Network collects specifically coded "WSPR" messages primarily for the purpose of analyzing changing RF propagation. Balloon tracking using WSPR involves "piggybacking" some additional position and telemetry data into the WSPR packets and taking advantage of the existing infrastructure.
 -   **Amazing weak signal reception at the cost of bandwidth:**  A WSPR balloon tracker takes a full 4 minutes to transmit less than 20 bytes of data. According to Claude Shannon, this low bandwidth is what allows WSPR decoders to mathematically extract usable data from nearly nonexistent signal strength.
 -   **Physics:**  Pico balloons typically float at an altitude of 7 or 8 miles, well above any obstructions. The low frequencies typically used by WSPR can easily bounce off the ionosphere giving nearly unlimited range. And even though the weight of pico balloon payloads is extremely limited, the size is not. This allows them to dangle very long (but very efficient) dipole antennas. 
@@ -63,7 +63,7 @@ Worldwide tracking and telemetry on a 10mW solar powered transmitter that weighs
 How to make a radio transmitter without a transmitter
 --------
 
-Radio transmitters generate precisely modulated RF signals through complex electronics. The core novelty of this project is that that entire process is instead done in software running on a microntroller. The credit for developing that method all belongs to Roman Piksaykin, whose work at https://github.com/RPiks/pico-WSPR-tx was the initial fork and inspiration for this project.
+Radio transmitters generate precisely modulated RF signals through complex electronics. The core novelty of this project is that that entire process is instead done in software running on a microntroller. This method is credited to Roman Piksaykin, whose work at https://github.com/RPiks/pico-WSPR-tx was the initial fork and inspiration for this project.
 
 An excellent explanation of this method has been put together by Jakub Serych at https://github.com/serych/pico-WSPRer/wiki/how-does-pico-oscilator-work. Jakub has also contributed bug fixes, additional features and documentation directly to this project.
 
@@ -78,7 +78,6 @@ Features
 
 -   **Extended Telemetry (TELEN):** Supports sending an additional 4 high resolution integer values per 10 minute period.
 
-
 -   **Configurable Callsign and Telemetry Encoding:** Via USB and terminal program.
 
 -   **Frequency Compensation:** WSPR is very sensitive to frequency drift, and transmitters typically need a precise TCXO frequency reference. But this project implements a software based "GPS disciplined oscillator" utilizing just the Pico's onboard XTAL and the PPS pulses from the GPS receiver.
@@ -87,7 +86,7 @@ Hardware Requirements
 ---------------------
 -   **Power Source**  Typical configuration is a 6 cell polycrystalline silicon solar array with at least 80mA output at 3.4V. For desktop operation the USB port on the Pico is more than adequate. Use of batteries for high altitude balloon is problematic due to the low temperatures at night.
 
--   **RP2040 Board (e.g., Raspberry Pi Pico)** (as of now only **genuine** Raspberry Pi Pico boards have been used succesfully in flights. The voltage regulators on the clones and smaller rp2040 boards are problematic during slow voltage rises at sunrise, but are fine for ground based AC powered applications)
+-   **RP2040 Board (e.g., Raspberry Pi Pico)** (as of now only **genuine** Raspberry Pi Pico boards have been used successfully in flights. The voltage regulators on the clones and smaller rp2040 boards are problematic during slow voltage rises at sunrise, but are fine for ground based AC powered applications)
 
 -   **GPS Module (e.g., ATGM336H)**
 
