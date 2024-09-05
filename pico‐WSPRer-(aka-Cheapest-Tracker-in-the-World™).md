@@ -185,7 +185,7 @@ Download FW or Compile it Yourself
 User Setup Menu
 ----------
 If plugged into a computer while running the pico will emulate a serial port. Connect to that port with Putty, HyperTerminal etc and you will see debug messages (unless verbosity was set to zero). press any key in the terminal and you will see this screen:
-![term](https://github.com/EngineerGuy314/pico-WSPRer/assets/123671395/5f8863d9-4c08-4ff6-85e8-be1ad1288806)
+![general setup menu](https://github.com/user-attachments/assets/f8e371f2-cb41-459b-a45c-49ca535b6ed0)
 Most of the settings are self explanatory and described in the "Configuration and Use" section above.
 - Callsign: Maximium of 6 characters. no prefixes, suffixes, or slashes allowed
 - Suffix: Enter a '-' (minus sign or dash)  to disable Zachtek mode. It will only transmit U4B protocol. To use Zachtek mode, enter a single digit numeric suffix to be appended to your callsign. A special case is if you enter the letter X for suffix. This will do the Zachtek (type1/type3) messages but will not append anything to your callsign.
@@ -261,10 +261,18 @@ There is an optional part of the U4B protocol that allows sending additional ext
 
 After the first two U4B packets are sent, a third packet (2 minutes long) is sent called TELEN #1, and then another 2 minute packet called TELEN #2 (if using TELEN#2 the Zachtek protocol cannot be used).
 
-Each TELEN packet contains two unsigned integers, called val1 and val2. The maximum value of val1 is about 632,000, and the max value of val2 is about 153,000.  You can set their values in main.c, around line 153. ie pWB->_txSched.TELEN[x]_val[y]= zzzzz 
+Each TELEN packet contains two unsigned integers, called val1 and val2. The maximum value of val1 is about 632,000, and the max value of val2 is about 153,000. If you are modifying sourceode you can set their values in main.c, around line 153. ie pWB->_txSched.TELEN[x]_val[y]= zzzzz 
 
-TELEN can be enabled and configured for a few pre-selected functions via the user interface:
-![t](https://github.com/user-attachments/assets/c87885ac-582a-47ff-9c16-96ce8ad7a465)
+But TELEN can also be enabled and configured for a few pre-selected functions via the user interface:
+![telen types](https://github.com/user-attachments/assets/1f9d1f91-6ea3-4af4-9784-6c74c793f726)
+- TELEN types (for each of the 4 values)
+  -  -: none
+  -  0-3: ADC0 - ADC3. 
+  -  4: Minutes since boot
+  -  5: Minutes since GPS fix was aquired
+  -  5-8: Dallas OneWire temperature sensors 1 - 4 (in order of serial numbers). Units are in hundredths of a degree F. Negative values denoted by a 2 in the hundreds spot example -45.32 degrees shown as 24532
+  -  9999: custom. first two digits of Telen1 val1 are cycle counter followed by hourly low (in tenths) and val2 is hourly high. Telen2 is same but daily high/low values. Values come from a single Dallas sensor
+
 (analog values are sent as mV, so the max value seen will be about 3300. However, if reading ADC3 (which is connected to VBAT via a 3:1 voltage divider) the reading is automatically multiplied by 3. ie a 4.5 Volt battery voltage will be read as 4500 if reading ADC3)
 
 The other two options, minutes-since-boot, and minutes-since-GPS-fix-aquired are useful for debugging flaky voltage supplies or GPS reception.
