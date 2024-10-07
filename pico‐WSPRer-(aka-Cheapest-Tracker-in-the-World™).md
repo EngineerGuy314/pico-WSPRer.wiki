@@ -296,9 +296,11 @@ Pi Pico 2
 
 If you want to use a Pi Pico 2 (or other board with RP2350 processor) it should work, although I have not tested it. You will need to recompile like this:
 1) Delete the entire Build folder
-2) change line 12 of pico-WSPRer\CMakeLists.txt to:  set(PICO_BOARD pico2 CACHE STRING "Board type")
+2) change line 12 of pico-WSPRer\CMakeLists.txt to:   set(PICO_BOARD pico2 CACHE STRING "Board type")
 3) run ./build.sh
+4) it may take much longer to build than usual
 
+There is probably a better way to change from pico to pico2 without having to re-create the whole build folder, but this was the only way I got it to work.
 
 Disclaimer
 ----------
