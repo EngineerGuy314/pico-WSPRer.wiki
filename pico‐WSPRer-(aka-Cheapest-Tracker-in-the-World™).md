@@ -294,9 +294,13 @@ As mentioned elsewhere, it is strongly recommended to reserve your channel(s) be
 Pi Pico 2
 ----------
 
-If you want to use a Pi Pico 2 (or other board with RP2350 processor) it should work, although I have not tested it. You will need to recompile like this:
+If you want to use a Pi Pico 2 (or other board with RP2350 processor) it should work, although I have not tested it. You will need to recompile like this (and you will lose the battery mode/low power option):
 1) Delete the entire Build folder
 2) change line 12 of pico-WSPRer\CMakeLists.txt to:   set(PICO_BOARD pico2 CACHE STRING "Board type")
+3) delete line 74 in pico-WSPRer\CMakeLists.txt
+4) in main.c delete lines 28, and 29
+5) in WSPRBeacon.c remove lines 223 through 237 and lines 12 and 13
+6) in TXChannel.c there are 3 places, on lines 108,109 and 110 where you change TIMER_IRQ_0 to TIMER1_IRQ_0
 3) run ./build.sh
 4) it may take much longer to build than usual
 
