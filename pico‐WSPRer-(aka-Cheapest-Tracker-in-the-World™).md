@@ -45,7 +45,9 @@ Index
 
 15.  [Extended Telemetry TELEN](#Extended-Telemetry-TELEN)
 
-16.  [Disclaimer](#disclaimer)
+16.  [Pi Pico 2](#Pi-Pico-2)
+
+17.  [Disclaimer](#disclaimer)
 
 Overview
 --------
@@ -286,6 +288,16 @@ The two additionally used channels are not even necessarily sequential. For inst
 Therefore when using TELEN, choose an open channel on https://traquito.github.io/channelmap that also has the channels on the next two timeslots open!
 
 As mentioned elsewhere, it is strongly recommended to reserve your channel(s) before launch by registering your flight at http://lu7aa.org/wsprset.asp. When doing so, there is a checkbox for TELEN that you should select if using. ~~This will make https://traquito.github.io/channelmap show all three of your channels as "tracked" so others won't choose them also.~~ (pending)
+
+
+
+Pi Pico 2
+----------
+
+If you want to use a Pi Pico 2 (or other board with RP2350 processor) it should work, although I have not tested it. You will need to recompile like this:
+1) Delete the entire Build folder
+2) change line 12 of pico-WSPRer\CMakeLists.txt to:  set(PICO_BOARD pico2 CACHE STRING "Board type")
+3) run ./build.sh
 
 
 Disclaimer
