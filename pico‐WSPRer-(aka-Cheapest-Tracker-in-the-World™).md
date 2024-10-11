@@ -282,13 +282,14 @@ But TELEN can also be enabled and configured for a few pre-selected functions vi
 
 The other two options, minutes-since-boot, and minutes-since-GPS-fix-aquired are useful for debugging flaky voltage supplies or GPS reception.
 
-IMPORTANT NOTE: TELEN use occupies additional "channels"!. In the context of the U4B protocol, you reserve one of 600 "channels" that consist of a unique id13 (first and third characters of the callsign), a timeslot and frequency lane. This combination is used for the 2nd U4B packet that encodes the extra locator characters, voltage and temperature.
+~~IMPORTANT NOTE: TELEN use occupies additional "channels"!. In the context of the U4B protocol, you reserve one of 600 "channels" that consist of a unique id13 (first and third characters of the callsign), a timeslot and frequency lane. This combination is used for the 2nd U4B packet that encodes the extra locator characters, voltage and temperature.
 
 The 3rd and 4th TELEN packets are sent with the same id13 and frequency lane as the one assigned to your channel, but obviously not in the reserved timeslot.
 
 The two additionally used channels are not even necessarily sequential. For instance, if your primary U4B transmition is using channel 463 (id13=Q3, timeslot 4) the TELEN#1 will be id13=Q3 but timeslot 6, which makes it channel 464. And then TELEN#2 will be sent on timeslot 8, which is "wrapped around" to channel 460. see https://traquito.github.io/channelmap. 
 
-Therefore when using TELEN, choose an open channel on https://traquito.github.io/channelmap that also has the channels on the next two timeslots open!
+Therefore when using TELEN, choose an open channel on https://traquito.github.io/channelmap that also has the channels on the next two timeslots open!~~
+Soon to be fixed...
 
 As mentioned elsewhere, it is strongly recommended to reserve your channel(s) before launch by registering your flight at http://lu7aa.org/wsprset.asp. When doing so, there is a checkbox for TELEN that you should select if using. ~~This will make https://traquito.github.io/channelmap show all three of your channels as "tracked" so others won't choose them also.~~ (pending)
 
