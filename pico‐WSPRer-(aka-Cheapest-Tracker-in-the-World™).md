@@ -248,7 +248,7 @@ The Goal of this project was a tracker that is not only cheap, but that the only
 
 That is still true, but a custom PCB has also been created that uses the same exact pico-WSPRer program, and keeps the minimalist RP2040/ATGM336H combo. It can be ordered relatively easily from JLCPCB. The cost of my latest order, using the cheapest shipping and taking advantage of the frequent coupons, was less than $11 a board (buying a quantity of 5). Cheaper than buying a pico and ATGM336H separately! 
 
-The advantage of the pre-made PCB (besides less hand soldering and slightly lower payload weight) is that it uses a proper voltage monitoring watchdog chip, instead of the resister voltage divider. Rev 1 of the PCB has been successfully flight tested, 20,000 miles and counting!
+The advantage of the pre-made PCB (besides less hand soldering and slightly lower payload weight) is that it uses a proper voltage monitoring watchdog chip, instead of the resister voltage divider. V0.1 of the PCB has been successfully flight tested. V0.2 (show below) is electrically the same just smaller.
 ![layout](https://github.com/user-attachments/assets/31312fbe-e640-4470-9990-c54eb389526b)
 
 
