@@ -186,7 +186,7 @@ Download FW or Compile it Yourself
 User Setup Menu
 ----------
 If plugged into a computer while running the pico will emulate a serial port. Connect to that port with Putty, HyperTerminal etc and you will see debug messages (unless verbosity was set to zero). press any key in the terminal and you will see this screen:
-![general setup menu](https://github.com/user-attachments/assets/f8e371f2-cb41-459b-a45c-49ca535b6ed0)
+![menu](https://github.com/user-attachments/assets/047834c3-cc02-4d3a-a42c-53a6e4a8eb14)
 Most of the settings are self explanatory and described in the "Configuration and Use" section above.
 - Callsign: Maximium of 6 characters. no prefixes, suffixes, or slashes allowed
 - Suffix: Enter a '-' (minus sign or dash)  to disable Zachtek mode. It will only transmit U4B protocol. To use Zachtek mode, enter a single digit numeric suffix to be appended to your callsign. A special case is if you enter the letter X for suffix. This will do the Zachtek (type1/type3) messages but will not append anything to your callsign.
@@ -203,7 +203,10 @@ Most of the settings are self explanatory and described in the "Configuration an
   -  8: display ALL serial input from GPS module
 - Oscillator Off: This should be set to '1'. If set to zero, the pico will output a continous RF signal even when not actively transmitting a packet.
 - custom PCB IO mappings: Set to zero if you assemble the tracker from Pi Pico and separate GPS module, per the schematics. Set to '1' if using a custom PCB based on the gerber files in /PCB 
-- Battery (low power) mode: If set to '1' it will transmit only once per hour, and spend the rest of the time in sleep mode (with RTC still enabled). Current draw is about 7mA in Rp2040 sleep mode with RTC. Can't do better without an external interrupt source...
+-TELEN config: (see section on TELEN)
+-Klock speed: The clock speed to run the rp2040 at (spelled with a K since thats the command to change it). Lower speeds give lower power consumption (minimum speed is 115Hz). Higher speeds can be used if you customize the program to use bands higher than 20M. The highest speed is 270Mhz, but not all RP2040's can handle that, its hit or miss. 180 is a pretty safe high speed. High speeds also produce a more pure output signal with less harmonics and more energy focused at the fundamental frequency.
+-Datalog mode: not really used for pico ballooning. It spends most of its time in low power mode (only 2mA) and wakes up every 20 minutes to record the full GPS coordinates, temperature and battery voltage to nonvolatile flash memory (1MB total). No RF transmition.
+- Battery (low power) mode: If set to '1' it will transmit only once per hour, and spend the rest of the time in sleep mode (with RTC still enabled). Current draw is about 2mA in Rp2040 sleep mode with RTC. Can't do better without an external interrupt source...
 
 Schematics
 ----------
