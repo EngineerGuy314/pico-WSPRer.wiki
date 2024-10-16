@@ -257,6 +257,10 @@ Unlike a Pi Pico, there is no BOOTSEL button. You must temporarily short the BOO
 
 Power consumption was 78mA at 3.60V transmitting into a 50 ohm load. (estimated 88mA if using 4 GPIO for RF)
 
+Rev 2 of the PCB: (only 2.1 grams after snapping off the USB-C connector!)
+![gen2](https://github.com/user-attachments/assets/db4b6fe7-0634-42ab-937c-78328d65c230)
+
+
 NOTE: The custom PCB uses the same exact binary as the original Pi Pico, but in the user config menu you must change "custom Pcb mode IO mappings" from 0 to 1.
 
 Extended Telemetry TELEN
