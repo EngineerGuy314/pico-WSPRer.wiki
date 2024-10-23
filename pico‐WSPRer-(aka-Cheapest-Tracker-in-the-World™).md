@@ -160,20 +160,21 @@ Download FW or Compile it Yourself
 1. To use the PRE-COMPILED firmware download it by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/main/build/pico-WSPRer.uf2) and then skip to step 8. To compile it yourself follow steps 2-7.
 
 2. Install the Raspberry Pi Pico SDK and "pico extras". This will depend on your environment. Here are the steps I followed on a fresh install of Debian on a Raspberry Pi 3:
-> sudo apt-get update
-> sudo apt-get upgrade
-> sudo apt install cmake gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential --fix-missing
-> (if above fails, do:   sudo apt-get update   ,   sudo apt --fix-broken install)
-> sudo apt install g++ libstdc++-arm-none-eabi-newlib
-> sudo apt install git
-> git clone https://github.com/raspberrypi/pico-sdk.git 
-> git clone https://github.com/raspberrypi/pico-extras
-> cd pico-sdk
-> git submodule update --init
-> echo "export PICO_SDK_PATH=~~/pico-sdk" >> ~~/.bashrc
-> echo "export PICO_EXTRAS_PATH=~~/pico-extras" >> ~~/.bashrc
-> source ~/.bashrc
-> sudo reboot
+```sudo apt-get update
+ sudo apt-get upgrade
+ sudo apt install cmake gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential --fix-missing
+ (if above fails, do:   sudo apt-get update   ,   sudo apt --fix-broken install)
+ sudo apt install g++ libstdc++-arm-none-eabi-newlib
+ sudo apt install git
+ git clone https://github.com/raspberrypi/pico-sdk.git 
+ git clone https://github.com/raspberrypi/pico-extras
+ cd pico-sdk
+ git submodule update --init
+ echo "export PICO_SDK_PATH=~/pico-sdk" >> ~/.bashrc
+ echo "export PICO_EXTRAS_PATH=~/pico-extras" >> ~~/.bashrc
+ source ~/.bashrc
+ sudo reboot
+```
 
 3. Clone this repository: git clone  https://github.com/EngineerGuy314/pico-WSPRer 
 
