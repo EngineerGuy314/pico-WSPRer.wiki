@@ -175,7 +175,7 @@ Download FW or Compile it Yourself
 
 6. power up pico with BOOTSEL held, copy the .uf2 file into the Pico when it shows up as a jumpdrive.
 
-7. If you want to use the U4B protocol, go to https://traquito.github.io/channelmap/ to find an open channel and make note of id13 (column header), minute and lane (frequency). Before flight, make sure to register the channel(s) you will be using by entering your flight details at http://lu7aa.org/wsprset.asp. _Here's a hint to save you some grief: the "minute" you see in the traquito channelmap is the minute the 1st packet is transmitted, and is the value you enter in the pico-WSPRer setup menu. But, when you register your flight on lu7aa.org, the "minute" you must enter there is the minute of the 2nd packet. ie you select a channel with minute '4', so you enter '4' in the user setup menu, but you must enter a '6' in lu7aa. The reason for this is... to keep your life more interesting?_
+7. If you want to use the U4B protocol, go to https://traquito.github.io/channelmap/ to find an open channel. Before flight, make sure to register the channel you will be using by entering your flight details at http://lu7aa.org/wsprset.asp. 
 
 8. Connect to pico with a USB cable and a terminal program such as Putty. Hit any key to access setup menu. Configure your callsign and telemetry channel details from step 7. 
 
@@ -190,7 +190,7 @@ If plugged into a computer while running the pico will emulate a serial port. Co
 Most of the settings are self explanatory and described in the "Configuration and Use" section above.
 - Callsign: Maximium of 6 characters. no prefixes, suffixes, or slashes allowed
 - Suffix: Enter a '-' (minus sign or dash)  to disable Zachtek mode. It will only transmit U4B protocol. To use Zachtek mode, enter a single digit numeric suffix to be appended to your callsign. A special case is if you enter the letter X for suffix. This will do the Zachtek (type1/type3) messages but will not append anything to your callsign.
-- Id13, minute, Lane: obtained from https://traquito.github.io/channelmap/. only needed if using U4B protocol. To disable U4B protocol (and only use Zachtek) enter a "--" (double minus) for Id13.
+- U4B channel number: obtained from https://traquito.github.io/channelmap/. only needed if using U4B protocol. To disable U4B protocol (and only use Zachtek) enter a "--" (double minus) for Id13.
 - Verbosity (of debug messages on terminal): IT IS RECOMMENDED TO SET VERBOSITY TO 3 OR LOWER BEFORE FLIGHT!
   -  0: none
   -  1: temp/volts every second, message if no gps
