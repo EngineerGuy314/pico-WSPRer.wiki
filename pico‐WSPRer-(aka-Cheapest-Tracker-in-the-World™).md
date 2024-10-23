@@ -157,9 +157,17 @@ Operational Details
 Download FW or Compile it Yourself
 -----------------
 
-0. Download the PRE-COMPILED firmware by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/main/build/pico-WSPRer.uf2). Skip to step 6 (or follow steps 1-5 to compile it yourself)
+1. To use the PRE-COMPILED firmware download it by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/main/build/pico-WSPRer.uf2) and then skip to step 6. To compile it yourself follow steps 2-5.
 
-1a. Install Raspberry Pi Pico SDK. Configure environment variables. Test whether it is built successfully.
+2. Install the Raspberry Pi Pico SDK and "pico extras". This will depend on your environment. Here are the steps I followed on a fresh install of Debian on a Raspberry Pi 3:
+* sudo apt-get update
+* sudo apt-get upgrade
+* sudo apt install cmake gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential --fix-missing
+**  if above fails do:
+*** sudo apt-get update   
+*** sudo apt --fix-broken install
+
+
 
 1b. You must also install "pico extras":  git clone https://github.com/raspberrypi/pico-extras
 
