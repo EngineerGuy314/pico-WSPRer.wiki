@@ -157,39 +157,43 @@ Operational Details
 Download FW or Compile it Yourself
 -----------------
 
-1. To use the PRE-COMPILED firmware download it by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/main/build/pico-WSPRer.uf2) and then skip to step 6. To compile it yourself follow steps 2-5.
+1. To use the PRE-COMPILED firmware download it by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/main/build/pico-WSPRer.uf2) and then skip to step 8. To compile it yourself follow steps 2-7.
 
 2. Install the Raspberry Pi Pico SDK and "pico extras". This will depend on your environment. Here are the steps I followed on a fresh install of Debian on a Raspberry Pi 3:
-* sudo apt-get update
-* sudo apt-get upgrade
-* sudo apt install cmake gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential --fix-missing
-**  if above fails do:
-*** sudo apt-get update   
-*** sudo apt --fix-broken install
+> sudo apt-get update
+> sudo apt-get upgrade
+> sudo apt install cmake gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential --fix-missing
+> (if above fails, do:   sudo apt-get update   ,   sudo apt --fix-broken install)
+> sudo apt install g++ libstdc++-arm-none-eabi-newlib
+> sudo apt install git
+> git clone https://github.com/raspberrypi/pico-sdk.git 
+> git clone https://github.com/raspberrypi/pico-extras
+> cd pico-sdk
+> git submodule update --init
+> echo "export PICO_SDK_PATH=~~/pico-sdk" >> ~~/.bashrc
+> echo "export PICO_EXTRAS_PATH=~~/pico-extras" >> ~~/.bashrc
+> source ~/.bashrc
+> sudo reboot
 
+3. Clone this repository: git clone  https://github.com/EngineerGuy314/pico-WSPRer 
 
+4. cd pico-WSPRer. 
 
-1b. You must also install "pico extras":  git clone https://github.com/raspberrypi/pico-extras
+5. ./clean.sh  (only needed the first time you compile)
 
-1c. after installing pico-extras, go into the pico-sdk directory and do this: git submodule update --init
+6. ./build.sh
 
-2. Clone this repository: git clone  https://github.com/EngineerGuy314/pico-WSPRer 
+7. Check whether output file ./build/pico-WSPRer.uf2 appears. 
 
-3. cd pico-WSPRer. ~~In defines.h you can change CPU clock frequency (#define PLL_SYS_MHZ)~~ not recommended
+8. Power up pico with BOOTSEL held, copy the .uf2 file into the Pico when it shows up as a jumpdrive.
 
-4. ./build.sh
+9. If you want to use the U4B protocol, go to https://traquito.github.io/channelmap/ to find an open channel. Before flight, make sure to register the channel you will be using by entering your flight details at http://lu7aa.org/wsprset.asp. 
 
-5. Check whether output file ./build/pico-WSPRer.uf2 appears.
+10. Connect to pico with a USB cable and a terminal program such as Putty. Hit any key to access setup menu. Configure your callsign and telemetry channel details from step 7. 
 
-6. power up pico with BOOTSEL held, copy the .uf2 file into the Pico when it shows up as a jumpdrive.
+11. You can use either one (or both) U4B and Zachtek protocol. If you only use one protocol its first message is sent on the starting-minute you enterred in step 8. If you are using both protocols, it starts the U4B messages on the starting minute, will then pause for two minutes and do the Zachtek messages (each protocol uses 4 minutes total). For Zachtek protocol (at this time) you must specify a numeric suffix that will be appended to your callsign. Enter dash (-) for the Suffix if you only want to use U4B protocol. Enter double dash (--) for Id13 if you only want to use Type3 (zachtek) protocol.
 
-7. If you want to use the U4B protocol, go to https://traquito.github.io/channelmap/ to find an open channel. Before flight, make sure to register the channel you will be using by entering your flight details at http://lu7aa.org/wsprset.asp. 
-
-8. Connect to pico with a USB cable and a terminal program such as Putty. Hit any key to access setup menu. Configure your callsign and telemetry channel details from step 7. 
-
-9. You can use either one (or both) U4B and Zachtek protocol. If you only use one protocol its first message is sent on the starting-minute you enterred in step 8. If you are using both protocols, it starts the U4B messages on the starting minute, will then pause for two minutes and do the Zachtek messages (each protocol uses 4 minutes total). For Zachtek protocol (at this time) you must specify a numeric suffix that will be appended to your callsign. Enter dash (-) for the Suffix if you only want to use U4B protocol. Enter double dash (--) for Id13 if you only want to use Type3 (zachtek) protocol.
-
-10. If the pico is plugged into a computer via USB while running it will appear as a COM port and basic diagnostic messages can be viewed at 115200 baud.  The amount of messages shown depends on the Verbosity setting in the user config menu.
+12. If the pico is plugged into a computer via USB while running it will appear as a COM port and basic diagnostic messages can be viewed at 115200 baud.  The amount of messages shown depends on the Verbosity setting in the user config menu.
 
 User Setup Menu
 ----------
