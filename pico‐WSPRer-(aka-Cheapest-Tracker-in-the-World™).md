@@ -171,7 +171,7 @@ Download FW or Compile it Yourself
  cd pico-sdk
  git submodule update --init
  echo "export PICO_SDK_PATH=~/pico-sdk" >> ~/.bashrc
- echo "export PICO_EXTRAS_PATH=~/pico-extras" >> ~~/.bashrc
+ echo "export PICO_EXTRAS_PATH=~/pico-extras" >> ~/.bashrc
  source ~/.bashrc
  sudo reboot
 ```
