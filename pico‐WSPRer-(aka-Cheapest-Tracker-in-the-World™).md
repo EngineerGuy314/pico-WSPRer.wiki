@@ -69,6 +69,8 @@ Radio transmitters generate precisely modulated RF signals through complex elect
 
 An excellent explanation of this method has been put together by Jakub Serych at https://github.com/serych/pico-WSPRer/wiki/how-does-pico-oscilator-work. Jakub has also contributed bug fixes, additional features and documentation directly to this project.
 
+This project originally transmitted on the 20M band only. Thanks to Kevin AD6Z there is now a multi-band branch that lets the user select the 20, 17, 15, 12 or 10 meter bands.
+
 Features
 --------
 
@@ -157,7 +159,7 @@ Operational Details
 Download FW or Compile it Yourself
 -----------------
 
-1. To use the PRE-COMPILED firmware download it by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/main/build/pico-WSPRer.uf2) and then skip to step 8. To compile it yourself follow steps 2-7.
+1. To use the PRE-COMPILED firmware download it by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/main/build/pico-WSPRer.uf2) for the original version or [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/multi-band/build/pico-WSPRer.uf2) for the multi-band version and then skip to step 8. To compile it yourself follow steps 2-7.
 
 2. Install the Raspberry Pi Pico SDK and "pico extras". This will depend on your environment. Here are the steps I followed on a fresh install of Debian on a Raspberry Pi 3:
 ```sudo apt-get update
@@ -179,6 +181,8 @@ Download FW or Compile it Yourself
 3. Clone this repository: git clone  https://github.com/EngineerGuy314/pico-WSPRer 
 
 4. cd pico-WSPRer. 
+
+4.5. To use the new multi-band branch by Kevin AD6Z: git checkout multi-band
 
 5. ./clean.sh  (only needed the first time you compile)
 
@@ -220,7 +224,7 @@ Most of the settings are self explanatory and described in the "Configuration an
 -Klock speed: The clock speed to run the rp2040 at (spelled with a K since thats the command to change it). Lower speeds give lower power consumption (minimum speed is 115Hz). Higher speeds can be used if you customize the program to use bands higher than 20M. The highest speed is 270Mhz, but not all RP2040's can handle that, its hit or miss. 180 is a pretty safe high speed. High speeds also produce a more pure output signal with less harmonics and more energy focused at the fundamental frequency.
 -Datalog mode: not really used for pico ballooning. It spends most of its time in low power mode (only 2mA) and wakes up every 20 minutes to record the full GPS coordinates, temperature and battery voltage to nonvolatile flash memory (1MB total). No RF transmition.
 - Battery (low power) mode: If set to '1' it will transmit only once per hour, and spend the rest of the time in sleep mode (with RTC still enabled). Current draw is about 2mA in Rp2040 sleep mode with RTC. Can't do better without an external interrupt source...
-
+- The multi-band branch by Kevin AD6Z lets the user select the 20, 17, 15, 12 or 10 meter bands.
 Schematics
 ----------
 -   **Standard Schematic:** Low-side drives the GPS module with 3 GPIO in parallel:
