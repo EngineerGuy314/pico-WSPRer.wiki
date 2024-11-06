@@ -225,8 +225,10 @@ Most of the settings are self explanatory and described in the "Configuration an
 -Datalog mode: not really used for pico ballooning. It spends most of its time in low power mode (only 2mA) and wakes up every 20 minutes to record the full GPS coordinates, temperature and battery voltage to nonvolatile flash memory (1MB total). No RF transmition.
 - Battery (low power) mode: If set to '1' it will transmit only once per hour, and spend the rest of the time in sleep mode (with RTC still enabled). Current draw is about 2mA in Rp2040 sleep mode with RTC. Can't do better without an external interrupt source...
 - The multi-band branch by Kevin AD6Z lets the user select the 20, 17, 15, 12 or 10 meter bands.
+
 Schematics
 ----------
+
 -   **Standard Schematic:** Low-side drives the GPS module with 3 GPIO in parallel:
 ![pico_WSPRer_schema_8_gpio](https://github.com/user-attachments/assets/7750f835-bd6e-455e-855d-245aeb9efddd)
 
