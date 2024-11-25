@@ -236,6 +236,12 @@ Schematics
 -   **Alternative Schematic:** Uses MOSFET to low-side drive the GPS module:
 ![pico_WSPRer_schema_8_w_mosfet](https://github.com/user-attachments/assets/83aa9170-ff64-49fb-9c4d-9c140600ac05)
 
+-   **Standalone mode:** If using a hardwired power supply such as for a base station beacon, you can skip the resistors on the Run input and leave the GPS module always powered.
+
+-   **Custom PCB Schematic:** In addition to the gerber and bom, the /PCB folder has the EasyEDA project file. This is a screenshot of the schematic in a future version of the custom PCB. This one includes triple ideal-diodes (for pyramid solar panel arraignments) and a step-up voltage regulator to theoretically allow using 3 solar cell per panel.
+![SCH_Schematic1_1-P1_2024-11-25](https://github.com/user-attachments/assets/43f9413e-a80b-4046-a2fe-b6d7a9f494e0)
+
+
 Project Documentation
 ---------------------
 
