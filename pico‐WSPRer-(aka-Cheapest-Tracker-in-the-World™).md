@@ -225,7 +225,10 @@ Most of the settings are self explanatory and described in the "Configuration an
 -Datalog mode: not really used for pico ballooning. It spends most of its time in low power mode (only 2mA) and wakes up every 20 minutes to record the full GPS coordinates, temperature and battery voltage to nonvolatile flash memory (1MB total). No RF transmition.
 - Battery (low power) mode: If set to '1' it will transmit only once per hour, and spend the rest of the time in sleep mode (with RTC still enabled). Current draw is about 2mA in Rp2040 sleep mode with RTC. Can't do better without an external interrupt source...
 - secret band Hopping mode: not fully tested yet, and has many limitations. It transmits U4B packets on both 20M and 10M.
-  -you MUST overclock by setting Klock to 270Mhz
+  -  0: you must overclock by setting Klock to 270Mhz
+  -  1: You can use a single TELEN frame on the 20M band, but cannot do both TELENs (ie configure TELEN to 45--) (not enough time in a 10 minute period for both bands and two Telens)
+  -  2: you only enter a single U4B/Traquito "channel", it will use that same channel number for BOTH the 10m and 20m bands! (this is possible because timeslots are different on the two bands.
+
 - The multi-band branch by Kevin AD6Z lets the user select the 20, 17, 15, 12 or 10 meter bands.
 - NOTE: For using bands other than 20M you MUST OverClock the RP2040! These are anecdotal observations, but you must use a Klock speed of at least 150Mhz for 17m, and at least 230Mhz for 10m. In general, higher klock speeds give a cleaner and more powerful output signal, at the expense of higher power consumption. But there is no guarantee that a particular board can support speeds above 133Mhz, they may cause the pico to lock up after boot. If this happens, you can can power cycle the pico and you will have a few seconds to enter the user-setup menu to try a lower speed. During initial boot and during the user-setup phase the pico is always kept at default speed of 133Mhz.
 
