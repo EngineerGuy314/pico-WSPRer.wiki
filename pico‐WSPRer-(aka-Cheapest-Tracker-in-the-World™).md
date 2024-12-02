@@ -88,7 +88,7 @@ Features
 
 Hardware Requirements
 ---------------------
--   **Power Source**  Typical configuration is a 6 cell polycrystalline silicon solar array with at least 80mA output at 3.4V. For desktop operation the USB port on the Pico is more than adequate. Use of batteries for high altitude balloon is problematic due to the low temperatures at night.
+-   **Power Source**  Typical configuration is a 6 cell polycrystalline silicon solar array with at least 80mA output at 3.4V. (V3 PCB with boost converter pulls 140mA @ 2.5v, 205ma @ 2v and 133Mhz) For desktop operation the USB port on the Pico is more than adequate. Use of batteries for high altitude balloon is problematic due to the low temperatures at night.
 
 -   **RP2040 Board (e.g., Raspberry Pi Pico)** (as of now only **genuine** Raspberry Pi Pico boards have been used successfully in flights. The voltage regulators on the clones and smaller rp2040 boards are problematic during slow voltage rises at sunrise, but are fine for ground based AC powered applications)
 
@@ -287,9 +287,14 @@ gerbers and BOM are in the /PCB folder.
 Unlike a Pi Pico, there is no BOOTSEL button. You must temporarily short the BOOTSEL terminal to ground when powering up to be able to load the firmware. After loading FW and configuring callsign etc the portion of the board with the USB connector can be snapped off to save weight.
 
 Power consumption was 78mA at 3.60V transmitting into a 50 ohm load. (estimated 88mA if using 4 GPIO for RF)
+V3 PCB with boost converter (at 133Mhz) pulls 140mA @ 2.5v or 205ma @ 2v. Tested while xmitting into 70ohm load.
 
 Rev 2 of the PCB: (only 2.1 grams after snapping off the USB-C connector!)
 ![gen2](https://github.com/user-attachments/assets/db4b6fe7-0634-42ab-937c-78328d65c230)
+
+Rev 3 of the PCB: (heavier at 2.4 grams due to ideal diodes and boost converter)
+![1](https://github.com/user-attachments/assets/cb6ae76a-5c6d-4d51-9649-376b0d0e6f25)
+
 
 
 NOTE: The custom PCB uses the same exact binary as the original Pi Pico, but in the user config menu you must change "custom Pcb mode IO mappings" from 0 to 1.
