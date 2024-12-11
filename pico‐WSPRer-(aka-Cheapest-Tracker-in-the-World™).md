@@ -275,6 +275,8 @@ Global tracking with such low powered transmissions are possible thanks to the e
 optional custom PCB
 ----------
 
+(PCB design is gratefully based on the AG6NS_PicoBalloon_RP2040_v0.4 tracker design posted here: https://github.com/kaduhi/sf-hab_rp2040_picoballoon_tracker_pcb_gen1 Thanks Kazu!)
+
 The Goal of this project was a tracker that is not only cheap, but that the only components needed to make it were available with free overnight shipping from Amazon etc in quantities of 1. 
 
 That is still true, but a custom PCB has also been created that uses the same exact pico-WSPRer program, and keeps the minimalist RP2040/ATGM336H combo. It can be ordered relatively easily from JLCPCB. The cost of my latest order, using the cheapest shipping and taking advantage of the frequent coupons, was less than $11 a board (buying a quantity of 5). Cheaper than buying a pico and ATGM336H separately! 
