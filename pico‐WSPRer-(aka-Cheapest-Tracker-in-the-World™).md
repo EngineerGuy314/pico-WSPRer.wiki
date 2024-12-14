@@ -43,7 +43,7 @@ Index
 
 14.  [optional custom PCB](#optional-custom-PCB)
 
-15.  [Extended Telemetry TELEN](#Extended-Telemetry-TELEN)
+15.  [Extended Telemetry](#Extended-Telemetry)
 
 16.  [Pi Pico 2](#Pi-Pico-2)
 
@@ -80,7 +80,7 @@ Features
 
 -   **Telemetry Transmission:** Includes altitude, maidenhead grid, solar array voltage, and RP2040 temperature.
 
--   **Extended Telemetry (TELEN):** Supports sending an additional 4 high resolution integer values per 10 minute period.
+-   **Extended Telemetry (DEXT):** Supports sending an additional 11 bytes (approx) per 10 minute period.
 
 -   **Configurable Callsign and Telemetry Encoding:** Via USB and terminal program.
 
@@ -220,15 +220,13 @@ Most of the settings are self explanatory and described in the "Configuration an
   -  8: display ALL serial input from GPS module
 - Oscillator Off: This should be set to '1'. If set to zero, the pico will output a continous RF signal even when not actively transmitting a packet.
 - custom PCB IO mappings: Set to zero if you assemble the tracker from Pi Pico and separate GPS module, per the schematics. Set to '1' if using a custom PCB based on the gerber files in /PCB 
--TELEN config: (see section on TELEN)
+-Telemetry config: (see section on extended telemetry)
 -Klock speed: The clock speed to run the rp2040 at (spelled with a K since thats the command to change it). Lower speeds give lower power consumption (minimum speed is 115Hz). Higher speeds can be used if you customize the program to use bands higher than 20M. The highest speed is 270Mhz, but not all RP2040's can handle that, its hit or miss. 180 is a pretty safe high speed. High speeds also produce a more pure output signal with less harmonics and more energy focused at the fundamental frequency.
 -Datalog mode: not really used for pico ballooning. It spends most of its time in low power mode (only 2mA) and wakes up every 20 minutes to record the full GPS coordinates, temperature and battery voltage to nonvolatile flash memory (1MB total). No RF transmition.
 - Battery (low power) mode: If set to '1' it will transmit only once per hour, and spend the rest of the time in sleep mode (with RTC still enabled). Current draw is about 2mA in Rp2040 sleep mode with RTC. Can't do better without an external interrupt source...
 - secret band Hopping mode: not fully tested yet, and has many limitations. It transmits U4B packets on both 20M and 10M.
   -  0: you must overclock by setting Klock to 270Mhz
-  -  1: You can use a single TELEN frame on the 20M band, but cannot do both TELENs (ie configure TELEN to 45--) (not enough time in a 10 minute period for both bands and two Telens)
-  -  2: you only enter a single U4B/Traquito "channel", it will use that same channel number for BOTH the 10m and 20m bands! (this is possible because timeslots are different on the two bands.
-
+  
 - The multi-band branch by Kevin AD6Z lets the user select the 20, 17, 15, 12 or 10 meter bands.
 - NOTE: For using bands other than 20M you MUST OverClock the RP2040! These are anecdotal observations, but you must use a Klock speed of at least 150Mhz for 17m, and at least 230Mhz for 10m. In general, higher klock speeds give a cleaner and more powerful output signal, at the expense of higher power consumption. But there is no guarantee that a particular board can support speeds above 133Mhz, they may cause the pico to lock up after boot. If this happens, you can can power cycle the pico and you will have a few seconds to enter the user-setup menu to try a lower speed. During initial boot and during the user-setup phase the pico is always kept at default speed of 133Mhz.
 
@@ -243,7 +241,7 @@ Schematics
 
 -   **Standalone mode:** If using a hardwired power supply such as for a base station beacon, you can skip the resistors on the Run input and leave the GPS module always powered.
 
--   **Custom PCB Schematic:** In addition to the gerber and bom, the /PCB folder has the EasyEDA project file. This is a screenshot of the schematic in a future version of the custom PCB. This one includes triple ideal-diodes (for pyramid solar panel arraignments) and a step-up voltage regulator to theoretically allow using 3 solar cell per panel.
+-   **Custom PCB Schematic:** In addition to the gerber and bom, the /PCB folder has the EasyEDA project file. This is a screenshot of the schematic from version 3 of the custom PCB. This one includes triple ideal-diodes (for pyramid solar panel arraignments) and a step-up voltage regulator to theoretically allow using 3 solar cell per panel.
 ![SCH_Schematic1_1-P1_2024-11-25](https://github.com/user-attachments/assets/43f9413e-a80b-4046-a2fe-b6d7a9f494e0)
 
 
@@ -301,16 +299,18 @@ Rev 3 of the PCB: (heavier at 2.4 grams due to ideal diodes and boost converter)
 
 NOTE: The custom PCB uses the same exact binary as the original Pi Pico, but in the user config menu you must change "custom Pcb mode IO mappings" from 0 to 1.
 
-Extended Telemetry TELEN
+Extended Telemetry
 ----------
 
-There is an optional part of the U4B protocol that allows sending additional extended telemetry data, known as TELEN. 
+This tracker uses the version of extended telemetry documented here**: https://traquito.github.io/pro/telemetry/extended/
 
-After the first two U4B packets are sent, a third packet (2 minutes long) is sent called TELEN #1, and then another 2 minute packet called TELEN #2 (if using TELEN#2 the Zachtek protocol cannot be used).
+This is often referred to as "DEXT" for Documented EXtended Telemetry.
 
-Each TELEN packet contains two unsigned integers, called val1 and val2. The maximum value of val1 is about 632,000, and the max value of val2 is about 153,000. If you are modifying sourceode you can set their values in main.c, around line 153. ie pWB->_txSched.TELEN[x]_val[y]= zzzzz 
+After the first two U4B style packets are sent, up to 3 more DEXT messages can be sent each 
 
-But TELEN can also be enabled and configured for a few pre-selected functions via the user interface:
+Each DEXT packet can contain multiple variables with unique ranges specified for each. A maximum of 29 effective bits of data can be in a single message.
+
+You can modify the sourcecode and directly set the telem_vals_and_ranges array with ranges and values for up to 10 values per message. But TELEN can also be enabled and configured for a few pre-selected functions via the user interface:
 ![telen types](https://github.com/user-attachments/assets/1f9d1f91-6ea3-4af4-9784-6c74c793f726)
 - TELEN types (for each of the 4 values)
   -  -: none
@@ -324,7 +324,12 @@ But TELEN can also be enabled and configured for a few pre-selected functions vi
 
 The other two options, minutes-since-boot, and minutes-since-GPS-fix-aquired are useful for debugging flaky voltage supplies or GPS reception.
 
-As mentioned elsewhere, it is strongly recommended to reserve your channel(s) before launch by registering your flight at http://lu7aa.org/wsprset.asp. When doing so, there is a checkbox for TELEN that you should select if using.
+
+** adheres to the DEXT standard except for the following:
+  -  no non-zero minimum values
+  -  max of ten values per message
+  -  only step size of 1 is supported
+  -  DEXT allows for up to 5 extended telemetry messages per 10 minutes. But to maintain tracking capability on multiple sites, a set of 2 U4B style WSPR messages must always be sent each 10 minutes, so you are limited to 3 DEXT messages per period.
 
 Pi Pico 2
 ----------
