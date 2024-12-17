@@ -203,7 +203,7 @@ Download FW or Compile it Yourself
 User Setup Menu
 ----------
 If plugged into a computer while running the pico will emulate a serial port. Connect to that port with Putty, HyperTerminal etc and you will see debug messages (unless verbosity was set to zero). press any key in the terminal and you will see this screen:
-![setup](https://github.com/user-attachments/assets/5b354ac2-05bc-4e02-a650-9e52b53b5f61)
+![main](https://github.com/user-attachments/assets/53e47500-8375-4e06-b12b-d1de0aa52859)
 Most of the settings are self explanatory and described in the "Configuration and Use" section above.
 - Callsign: Maximium of 6 characters. no prefixes, suffixes, or slashes allowed
 - Suffix: Enter a '-' (minus sign or dash)  to disable Zachtek mode. It will only transmit U4B protocol. To use Zachtek mode, enter a single digit numeric suffix to be appended to your callsign. A special case is if you enter the letter X for suffix. This will do the Zachtek (type1/type3) messages but will not append anything to your callsign.
@@ -311,7 +311,7 @@ After the first two U4B style packets are sent, up to 3 more DEXT messages can b
 Each DEXT packet can contain multiple variables with unique ranges specified for each. A maximum of 29 effective bits of data can be in a single message.
 
 You can modify the sourcecode and directly set the telem_vals_and_ranges array with ranges and values for up to 10 values per message. But DEXT can also be enabled and configured for a few pre-selected functions via the user interface:
-![telen types](https://github.com/user-attachments/assets/1f9d1f91-6ea3-4af4-9784-6c74c793f726)
+![dext](https://github.com/user-attachments/assets/9900270a-49db-46f3-856a-fc0c25279f76)
 - DEXT types (for each of the 3 slots)
   -  -: none
   -  0: Minutes Since Boot, Minutes since GPS fix, GPS Valid, Sat Count (max: 1000,1000,1,60)
