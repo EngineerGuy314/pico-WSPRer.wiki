@@ -304,32 +304,32 @@ Extended Telemetry
 
 This tracker uses the version of extended telemetry documented here**: https://traquito.github.io/pro/telemetry/extended/
 
-This is often referred to as "DEXT" for Documented EXtended Telemetry.
+This is referred to as "DEXT" (Documented EXtended Telemetry).
 
-After the first two U4B style packets are sent, up to 3 more DEXT messages can be sent each 
+After the first two U4B style packets are sent, up to 3 more DEXT messages can be sent each period.
 
 Each DEXT packet can contain multiple variables with unique ranges specified for each. A maximum of 29 effective bits of data can be in a single message.
 
-You can modify the sourcecode and directly set the telem_vals_and_ranges array with ranges and values for up to 10 values per message. But TELEN can also be enabled and configured for a few pre-selected functions via the user interface:
+You can modify the sourcecode and directly set the telem_vals_and_ranges array with ranges and values for up to 10 values per message. But DEXT can also be enabled and configured for a few pre-selected functions via the user interface:
 ![telen types](https://github.com/user-attachments/assets/1f9d1f91-6ea3-4af4-9784-6c74c793f726)
-- TELEN types (for each of the 4 values)
+- DEXT types (for each of the 3 slots)
   -  -: none
-  -  0-3: ADC0 - ADC3. 
-  -  4: Minutes since boot
-  -  5: Minutes since GPS fix was aquired
-  -  6-9: Dallas OneWire temperature sensors 1 - 4 (in order of serial numbers). Units are in hundredths of a degree F. Negative values denoted by a 2 in the hundreds spot example -45.32 degrees shown as 24532
-  -  A: custom. first two digits of Telen1 val1 are cycle counter followed by hourly low (in tenths) and val2 is hourly high. Telen2 is same but daily high/low values. Values come from a single Dallas sensor
+  -  0: Minutes Since Boot, Minutes since GPS fix, GPS Valid, Sat Count (max: 1000,1000,1,60)
+  -  1: ADC 0, 1, 2 (in tenths) (max: 350, 350, 350) 
+  -  2: bus volts ADC3 (in tenths, scaled), Dallas 1 (and sign), sat count (max: 900,120,1,60)
+  -  3: Dallas OneWire temp 1, 2 (and signs)  (max 120,1,120,1)
+  -  4: Dallas OneWire temp 3, 4 (and signs)  (max 120,1,120,1)
 
-(analog values are sent as mV, so the max value seen will be about 3300. However, if reading ADC3 (which is connected to VBAT via a 3:1 voltage divider) the reading is automatically multiplied by 3. ie a 4.5 Volt battery voltage will be read as 4500 if reading ADC3)
+(analog values are sent as volt-hundreths, so the max value seen will be about 330. However, if reading ADC3 (which is connected to VBAT via a 3:1 voltage divider) the reading is automatically multiplied by 3. ie a 4.5 Volt battery voltage will be read as 450 if reading ADC3)
 
-The other two options, minutes-since-boot, and minutes-since-GPS-fix-aquired are useful for debugging flaky voltage supplies or GPS reception.
+The options minutes-since-boot, and minutes-since-GPS-fix-aquired are useful for debugging flaky voltage supplies or GPS reception.
 
 
-** adheres to the DEXT standard except for the following:
+** adheres to the DEXT standard except for the following (to simplify implementation):
   -  no non-zero minimum values
   -  max of ten values per message
   -  only step size of 1 is supported
-  -  DEXT allows for up to 5 extended telemetry messages per 10 minutes. But to maintain tracking capability on multiple sites, a set of 2 U4B style WSPR messages must always be sent each 10 minutes, so you are limited to 3 DEXT messages per period.
+  -  DEXT allows for up to 5 extended telemetry messages per 10 minutes. But to maintain tracking capability on multiple sites, a set of 2 U4B style WSPR messages must always be sent each 10 minutes, so you are limited to 3 DEXT messages per period (slots 2,3 and 4).
 
 Pi Pico 2
 ----------
