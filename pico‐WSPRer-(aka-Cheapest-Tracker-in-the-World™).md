@@ -244,7 +244,9 @@ Schematics
 -   **Standalone mode:** If using a hardwired power supply such as for a base station beacon, you can skip the resistors on the Run input and leave the GPS module always powered.
 
 -   **Custom PCB Schematic:** In addition to the gerber and bom, the /PCB folder has the EasyEDA project file. This is a screenshot of the schematic from version 3 of the custom PCB. This one includes triple ideal-diodes (for pyramid solar panel arraignments) and a step-up voltage regulator to theoretically allow using 3 solar cell per panel.
-![SCH_Schematic1_1-P1_2024-11-25](https://github.com/user-attachments/assets/43f9413e-a80b-4046-a2fe-b6d7a9f494e0)
+![schematic](https://github.com/user-attachments/assets/5281100d-bf45-401c-b22e-2dbf0279b6cd)
+ 
+
 
 -   **Dallas OneWire Temperature sensors:**  The tracker will automatically read temperatures from up to 4 DS18B20 sensors, and can send the values via extended-telemetry. The sensor data bus needs to be connected to GP27 (no external pullup resistor needed). GP27 is the same pin as ADC1, and is available to connect on the custom PCB also.
 
