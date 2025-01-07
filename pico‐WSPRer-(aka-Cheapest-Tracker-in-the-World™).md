@@ -65,9 +65,11 @@ Worldwide tracking and telemetry on a 20mW solar powered transmitter that weighs
 How to make a radio transmitter without a transmitter
 --------
 
-Radio transmitters generate precisely modulated RF signals through complex electronics. The core novelty of this project is that that entire process is instead done in software running on a micrcontroller. This method is credited to Roman Piksaykin, whose work at https://github.com/RPiks/pico-WSPR-tx was the initial fork and inspiration for this project.
+Radio transmitters generate precisely modulated RF signals through complex electronics. The core novelty of this project is that that entire process is instead done in software running on a micrcontroller. The original method using a PIO is credited to Roman Piksaykin, whose work at https://github.com/RPiks/pico-WSPR-tx was the initial fork and inspiration for this project.
 
 An excellent explanation of this method has been put together by Jakub Serych at https://github.com/serych/pico-WSPRer/wiki/how-does-pico-oscilator-work. Jakub has also contributed bug fixes, additional features and documentation directly to this project.
+
+As of January 2025, the project has switched to an amazing library created by Kazu https://github.com/kaduhi/pico-fractional-pll which utilizes an ingenious method of using the rp2040's internal PLL as a very clean and accurate RF generator.
 
 This project usually transmits on the 20M band only, but there is an experimental band-hopping mode that does broadcasts both the 10M and 20M bands every 10 minutes. Thanks to Kevin AD6Z there is also now a multi-band branch that lets the user select the 20, 17, 15, 12 or 10 meter bands.
 
