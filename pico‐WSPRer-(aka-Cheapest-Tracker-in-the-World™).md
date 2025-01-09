@@ -246,7 +246,8 @@ Schematics
 -   **Standalone mode:** If using a hardwired power supply such as for a base station beacon, you can skip the resistors on the Run input and leave the GPS module always powered.
 
 -   **Custom PCB Schematic:** In addition to the gerber and bom, the /PCB folder has the EasyEDA project file. This is a screenshot of the schematic from version 3 of the custom PCB. This one includes triple ideal-diodes (for pyramid solar panel arraignments) and a step-up voltage regulator to theoretically allow using 3 solar cell per panel.
-![schematic](https://github.com/user-attachments/assets/5281100d-bf45-401c-b22e-2dbf0279b6cd)
+![schematic](https://github.com/user-attachments/assets/b187c7c5-7b4c-4be3-8300-dd6adb8f3958)
+
  
 
 
