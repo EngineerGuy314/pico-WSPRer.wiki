@@ -139,7 +139,7 @@ Operational Details
 
 -   **GPS Module:** Stays on during transmission for continual frequency shift correction.
 
--   **Power Consumption:** Optimized to use 115 MHz CPU clock, reducing power draw.
+-   **Power Consumption:** Runs RP2040 at 48 MHz CPU clock, reducing power draw.
 
 -   **Onboard LED Behavior:**
 
@@ -295,8 +295,8 @@ The advantage of the pre-made PCB (besides less hand soldering and slightly lowe
 gerbers and BOM are in the /PCB folder.
 Unlike a Pi Pico, there is no BOOTSEL button. You must temporarily short the BOOTSEL terminal to ground when powering up to be able to load the firmware. After loading FW and configuring callsign etc the portion of the board with the USB connector can be snapped off to save weight.
 
-Power consumption was 78mA at 3.60V transmitting into a 50 ohm load. (estimated 88mA if using 4 GPIO for RF)
-V3 PCB with boost converter (at 133Mhz) pulls 140mA @ 2.5v or 205ma @ 2v. Tested while xmitting into 70ohm load.
+Power consumption was 48mA when supplying 3.3V directly to VBUS and transmitting into a 70 ohm load. 
+V3 PCB with boost converter pulls 96mA @ 2.5v or 73ma @ 2v. Tested while xmitting into 70ohm load.
 
 Rev 2 of the PCB: (only 2.1 grams after snapping off the USB-C connector!)
 ![gen2](https://github.com/user-attachments/assets/db4b6fe7-0634-42ab-937c-78328d65c230)
