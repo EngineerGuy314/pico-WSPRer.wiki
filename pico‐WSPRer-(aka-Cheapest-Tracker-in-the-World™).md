@@ -236,10 +236,12 @@ Schematics
 ----------
 
 -   **Standard Schematic:** Low-side drives the GPS module with 3 GPIO in parallel:
-![pico_WSPRer_schema_8_gpio](https://github.com/user-attachments/assets/7750f835-bd6e-455e-855d-245aeb9efddd)
+![pico_WSPRer_schema_9](https://github.com/user-attachments/assets/7d551e6b-b84e-4377-803c-8a7da459fe3e)
+
 
 -   **Alternative Schematic:** Uses MOSFET to low-side drive the GPS module:
-![pico_WSPRer_schema_8_w_mosfet](https://github.com/user-attachments/assets/83aa9170-ff64-49fb-9c4d-9c140600ac05)
+![pico_WSPRer_schema_9_w_mosfet](https://github.com/user-attachments/assets/86f8d66d-c1fb-4812-89f2-381794eddc06)
+
 
 -   **Standalone mode:** If using a hardwired power supply such as for a base station beacon, you can skip the resistors on the Run input and leave the GPS module always powered.
 
