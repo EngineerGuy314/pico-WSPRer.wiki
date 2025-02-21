@@ -90,7 +90,7 @@ Features
 
 Hardware Requirements
 ---------------------
--   **Power Source**  Typical configuration is a 6 cell polycrystalline silicon solar array. Power consumption was 48mA when supplying 3.3V directly to VBUS and transmitting into a 70 ohm load. V3 PCB with boost converter pulls 96mA @ 2.5v or 73ma @ 2v. For desktop operation the USB port on the Pico is more than adequate. Use of batteries for high altitude balloon is problematic due to the low temperatures at night.
+-   **Power Source**  Typical configuration is a 6 cell polycrystalline silicon solar array. Power consumption was 48mA when supplying 3.3V directly to VBUS and transmitting into a 70 ohm load. V3 PCB with boost converter pulls 96mA @ 2v or 73ma @ 2.5v. For desktop operation the USB port on the Pico is more than adequate. Use of batteries for high altitude balloon is problematic due to the low temperatures at night.
 
 -   **RP2040 Board (e.g., Raspberry Pi Pico)** (as of now only **genuine** Raspberry Pi Pico boards have been used successfully in flights. The voltage regulators on the clones and smaller rp2040 boards are problematic during slow voltage rises at sunrise, but are fine for ground based AC powered applications)
 
@@ -296,7 +296,7 @@ gerbers and BOM are in the /PCB folder.
 Unlike a Pi Pico, there is no BOOTSEL button. You must temporarily short the BOOTSEL terminal to ground when powering up to be able to load the firmware. After loading FW and configuring callsign etc the portion of the board with the USB connector can be snapped off to save weight.
 
 Power consumption was 48mA when supplying 3.3V directly to VBUS and transmitting into a 70 ohm load. 
-V3 PCB with boost converter pulls 96mA @ 2.5v or 73ma @ 2v. Tested while xmitting into 70ohm load.
+V3 PCB with boost converter pulls 96mA @ 2v or 73ma @ 2.5v. Tested while xmitting into 70ohm load.
 
 Rev 2 of the PCB: (only 2.1 grams after snapping off the USB-C connector!)
 ![gen2](https://github.com/user-attachments/assets/db4b6fe7-0634-42ab-937c-78328d65c230)
