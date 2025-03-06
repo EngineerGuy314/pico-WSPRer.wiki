@@ -12,6 +12,9 @@ Also unique to this tracker is that it requires only two common, readily availab
 
 Instead of using a TCXO, the extremely precise frequency base needed for the WSPR protocol is obtained by continually "disciplining" the standard crystal oscillator onboard the Pico with the PPS pulses from the GPS module. 
 
+WARNING! Performance is very dependent on a reliable GPS signal to prevent frequency drift! See the [GPS Loss Mitigation](https://github.com/EngineerGuy314/pico-WSPRer/wiki/pico%E2%80%90WSPRer-(aka-Cheapest-Tracker-in-the-World%E2%84%A2)#GPS-loss-mitigation) section for tips and information.
+
+
 Index
 -----
 
