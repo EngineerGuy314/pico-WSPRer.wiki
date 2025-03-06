@@ -340,6 +340,8 @@ The options minutes-since-boot, and minutes-since-GPS-fix-aquired are useful for
   -  only step size of 1 is supported
   -  DEXT allows for up to 5 extended telemetry messages per 10 minutes. But to maintain tracking capability on multiple sites, a set of 2 U4B style WSPR messages must always be sent each 10 minutes, so you are limited to 3 DEXT messages per period (slots 2,3 and 4).
 
+In order to view the results of Extended Telemetry you must carefully setup your tracking on 
+
 Pi Pico 2
 ----------
 
