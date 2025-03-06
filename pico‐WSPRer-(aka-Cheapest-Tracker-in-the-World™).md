@@ -47,7 +47,9 @@ Index
 
 16.  [Pi Pico 2](#Pi-Pico-2)
 
-17.  [Disclaimer](#disclaimer)
+17.  [GPS loss mitigation](#GPS-loss-mitigation)
+
+18.  [Disclaimer](#disclaimer)
 
 Overview
 --------
@@ -340,7 +342,14 @@ The options minutes-since-boot, and minutes-since-GPS-fix-aquired are useful for
   -  only step size of 1 is supported
   -  DEXT allows for up to 5 extended telemetry messages per 10 minutes. But to maintain tracking capability on multiple sites, a set of 2 U4B style WSPR messages must always be sent each 10 minutes, so you are limited to 3 DEXT messages per period (slots 2,3 and 4).
 
-In order to view the results of Extended Telemetry you must carefully setup your tracking on 
+In order to view the results of Extended Telemetry you must carefully setup your tracking on https://traquito.github.io by clicking the "gear" icon. In this example, my DEXT configuration was set to "00-" which means type-0 custom message for the first two slots, and nothing for the last slot.
+
+![traq](https://github.com/user-attachments/assets/3c97cc36-3c12-48d7-a113-008b79e39fb5)
+
+The units and values and limits depend on how you configure your own custom telemetry. If you use one of the 5 pre-defined Extended Telemetry packets in pico-WSPRer, the units and values are documented at the end of Main.C, and also here:
+
+![units](https://github.com/user-attachments/assets/b7958d25-cac1-4d77-92f2-f0c352dfa351)
+
 
 Pi Pico 2
 ----------
@@ -356,6 +365,14 @@ If you want to use a Pi Pico 2 (or other board with RP2350 processor) it should 
 4) it may take much longer to build than usual
 
 There is probably a better way to change from pico to pico2 without having to re-create the whole build folder, but this was the only way I got it to work.
+
+
+GPS loss mitigation
+----------
+
+
+17.  [GPS loss mitigation](#GPS-loss-mitigation)
+
 
 Disclaimer
 ----------
