@@ -373,8 +373,56 @@ There is probably a better way to change from pico to pico2 without having to re
 GPS loss mitigation
 ----------
 
+When the GPS module obtains a fix, the PPS output is examined and a frequency compensation is automatically worked out to compensate for the marginal precision of the onboard xtal. This compensation will remain active even if the GPS signal is lost, but without GPS lock further compensation of drift (due to thermal variation etc) won't be compensated for, leading to missed spots!
 
-17.  [GPS loss mitigation](#GPS-loss-mitigation)
+Unfortunately, when the pico is xmitting RF the interference can easily overwhelm the sensitive GPS receiver. The pico temperature always rises a couple degrees when transmission begins, and as it does for a minute or two the output frequency drifts enough to make reception of the first transmission unreadable. 
+
+It is very important to use a 
+dipole (not monopole) for the GPS receive antenna. This design has proven to work well, and not lose GPS lock even while transmitting. It has a total dipole lenth of 94 mm, and an approx 1 inch section of twisted feedline to act as a crude impedance match:
+
+![GP_ant](https://github.com/user-attachments/assets/adc12307-17a4-49f1-b663-7ebaf5d4e95a)
+
+Another simple mitigation is to pre-heat the board before the transmissions start, which can be done by scheduling a non-critical Extended-Telemetry message in the slot before the main transmissions begin.  So for instance, a DEXT telemetry configuration of "0-0" is very effective. It means that after the regular Callsign and basic-telemetry packets are sent, a "type-0" Extended telemetry is sent, followed by nothing, and finally another type-0 Extended telemetry before the process begins again. If GPS reception drops during transmission, the second Extended-telemetry transmission acts to pre-warm the pico before the important callsign packet. The gap ('-') in between Extended telemetry packets provides some downtime between transmissions to let the GPS receiver re-acquire lock. The 2nd extended telemetry may not always be reliably received, but you should have a stable frequency for the main transmissions (and at least for the first Extended Telemetry).
+
+There are several other methods of reducing electrical noise and improving thermal stability, as documented by HB9TUP:
+
+![Untitled-1](https://github.com/user-attachments/assets/06d0d77e-dc89-41b5-ae09-c834b8328c44)
+
+
+`Balanced GPS Antenna Connection
+
+    Added a small balun (red box) to connect the 37mm dipole halves for L1 GPS signal reception to the ATGM336H GPS receiver.
+    Since the GPS chip has an unbalanced input, while the dipole is inherently balanced, this helps decouple ground loops between the Pico and GPS.
+    I verified the dipole/balun resonance on L1 using a NanoVNA.
+
+Ferrite Toroid for HF Noise Suppression
+
+    Placed a ferrite toroid (blue box) between the ATGM336H GPS module and the Pico to reduce HF interference along the connecting wires.
+
+Noise Filtering
+
+    Added a 1µF capacitor (green box) across the Pico’s main power rails (+ and -) to filter noise.
+    Interestingly, adding a capacitor directly across the GPS power rails worsened stability rather than improving it, as ground testing showed.
+
+Quartz Crystal Thermal Isolation
+
+    Encapsulated the Pico’s quartz oscillator (yellow box) with XPS to reduce sensitivity to temperature fluctuations due to gusts.
+    I observed that even minor air movement caused significant frequency shifts, so encapsulating the crystal improved stability.
+
+Prevention of the Chimney Effect
+
+    Sealed the bottom opening of t
+
+he triangular prismatic solar panel structure with Saran wrap.
+    This prevents the chimney effect, where heated air inside the prism (due to solar heating of the dark solar panels) could create wind gusts by sucking in cold air from below.`
+
+![Untitled-3](https://github.com/user-attachments/assets/0bc734c9-b5ae-48ce-96fb-aee2561f85bd)
+![Untitled-4](https://github.com/us
+![Untitled-5](https://github.com/user-attachments/assets/b8ea0643-ed8a-4e0f-b32d-0ab9cacb169a)
+er-attachments/assets/719f97ca-ed83-4b0e-bc1f-91ac71fcdc78)
+
+
+
 
 
 Disclaimer
