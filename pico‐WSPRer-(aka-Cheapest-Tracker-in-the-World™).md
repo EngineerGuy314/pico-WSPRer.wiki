@@ -389,7 +389,7 @@ There are several other methods of reducing electrical noise and improving therm
 ![Untitled-1](https://github.com/user-attachments/assets/06d0d77e-dc89-41b5-ae09-c834b8328c44)
 
 
-`Balanced GPS Antenna Connection
+Balanced GPS Antenna Connection
 
     Added a small balun (red box) to connect the 37mm dipole halves for L1 GPS signal reception to the ATGM336H GPS receiver.
     Since the GPS chip has an unbalanced input, while the dipole is inherently balanced, this helps decouple ground loops between the Pico and GPS.
@@ -411,15 +411,15 @@ Quartz Crystal Thermal Isolation
 
 Prevention of the Chimney Effect
 
-    Sealed the bottom opening of t
-
-he triangular prismatic solar panel structure with Saran wrap.
+    Sealed the bottom opening of the triangular prismatic solar panel structure with Saran wrap.
     This prevents the chimney effect, where heated air inside the prism (due to solar heating of the dark solar panels) could create wind gusts by sucking in cold air from below.`
 
 ![Untitled-3](https://github.com/user-attachments/assets/0bc734c9-b5ae-48ce-96fb-aee2561f85bd)
-![Untitled-4](https://github.com/us
-![Untitled-5](https://github.com/user-attachments/assets/b8ea0643-ed8a-4e0f-b32d-0ab9cacb169a)
-er-attachments/assets/719f97ca-ed83-4b0e-bc1f-91ac71fcdc78)
+
+![Untitled-4](https://github.com/user-attachments/assets/37814229-acc6-47e8-88e3-e56080e14c3c)
+
+![Untitled-5](https://github.com/user-attachments/assets/e11c4b2f-19ce-43ee-943e-643ba1eff626)
+
 
 
 
