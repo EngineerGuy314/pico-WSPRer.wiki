@@ -76,7 +76,7 @@ An excellent explanation of this method has been put together by Jakub Serych at
 
 As of January 2025, the project has switched to an amazing library created by Kazu https://github.com/kaduhi/pico-fractional-pll which utilizes an ingenious method of using the rp2040's internal PLL as a very clean and accurate RF generator.
 
-This project usually transmits on the 20M band only, but there is an experimental band-hopping mode that does broadcasts both the 10M and 20M bands every 10 minutes. Thanks to Kevin AD6Z there is also now a multi-band branch that lets the user select the 20, 17, 15, 12 or 10 meter bands.
+By default this project transmits on the 20M WSPR band only ~~, but there is an experimental band-hopping mode that does broadcasts both the 10M and 20M bands every 10 minutes~~. Thanks to Kevin AD6Z there is also now a multi-band branch that lets the user select the 20, 17, 15, 12 or 10 meter bands.
 
 Features
 --------
