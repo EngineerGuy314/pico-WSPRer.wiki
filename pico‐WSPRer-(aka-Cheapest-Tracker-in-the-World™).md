@@ -333,6 +333,7 @@ You can modify the sourcecode and directly set the telem_vals_and_ranges array w
   -  2: bus volts ADC3 (in tenths, scaled), Dallas 1 (and sign), sat count (max: 900,120,1,60)
   -  3: Dallas OneWire temp 1, 2 (and signs)  (max 120,1,120,1)
   -  4: Dallas OneWire temp 3, 4 (and signs)  (max 120,1,120,1)
+  -  5: High precision 10 character Maidenhead Grid
 
 (analog values are sent as volt-hundreths, so the max value seen will be about 330. However, if reading ADC3 (which is connected to VBAT via a 3:1 voltage divider) the reading is automatically multiplied by 3. ie a 4.5 Volt battery voltage will be read as 450 if reading ADC3)
 
@@ -353,6 +354,14 @@ The units and values and limits depend on how you configure your own custom tele
 
 ![units](https://github.com/user-attachments/assets/b7958d25-cac1-4d77-92f2-f0c352dfa351)
 
+For DEXT type 5 (high resolution position)
+
+{ "name": "grid_char7",   "unit": "alpha",   "lowValue":   0,    "highValue": 23,    "stepSize": 1   },
+{ "name": "grid_char8",   "unit": "alpha",    "lowValue":   0,    "highValue":    23,    "stepSize":  1 },
+{ "name": "grid_char9",   "unit": "digit",      "lowValue":   0,    "highValue":   9,    "stepSize":  1 },
+{ "name": "grid_char10",  "unit": "digit",      "lowValue":   0,  "highValue":     9,  "stepSize":  1 },
+{ "name": "since_boot",   "unit": "minutes",    "lowValue":   0,  "highValue":     1000,  "stepSize":  10 },
+{ "name": "since_gps_lock",  "unit": "minutes",  "lowValue":   0,  "highValue":     1000,  "stepSize":  10 },
 
 Pi Pico 2
 ----------
