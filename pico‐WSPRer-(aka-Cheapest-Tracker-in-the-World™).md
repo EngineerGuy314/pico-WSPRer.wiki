@@ -356,7 +356,8 @@ The units and values and limits depend on how you configure your own custom tele
 
 For DEXT type 5 (high resolution position) the extended telemetry configuration on the traquito site looks like this:
 
-```{ "name": "grid_char7",   "unit": "alpha",   "lowValue":   0,    "highValue": 23,    "stepSize": 1   },
+```
+{ "name": "grid_char7",   "unit": "alpha",   "lowValue":   0,    "highValue": 23,    "stepSize": 1   },
 { "name": "grid_char8",   "unit": "alpha",    "lowValue":   0,    "highValue":    23,    "stepSize":  1 },
 { "name": "grid_char9",   "unit": "digit",      "lowValue":   0,    "highValue":   9,    "stepSize":  1 },
 { "name": "grid_char10",  "unit": "digit",      "lowValue":   0,  "highValue":     9,  "stepSize":  1 },
