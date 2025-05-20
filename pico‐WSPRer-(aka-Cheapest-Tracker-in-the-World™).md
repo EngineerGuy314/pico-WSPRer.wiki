@@ -95,7 +95,10 @@ Features
 
 Hardware Requirements
 ---------------------
--   **Power Source**  Typical configuration is a 6 cell polycrystalline silicon solar array. Power consumption was 48mA when supplying 3.3V directly to VBUS and transmitting into a 70 ohm load. V3 PCB with boost converter pulls 96mA @ 2v or 73ma @ 2.5v. For desktop operation the USB port on the Pico is more than adequate. Use of batteries for high altitude balloon is problematic due to the low temperatures at night.
+-   **Power Source**  Typical configuration is a 6 cell polycrystalline silicon solar array. For desktop operation the USB port on the Pico is more than adequate. Use of batteries for high altitude balloon is problematic due to the low temperatures at night.
+
+-   **Power Consumption**  These were measured on a v5 custom PCB (with boost regulator) into a 70ohm resistor load.
+![p](https://github.com/user-attachments/assets/ee7add8b-8361-4d2e-ac1a-49859b1557e7)
 
 -   **RP2040 Board (e.g., Raspberry Pi Pico)** (as of now only **genuine** Raspberry Pi Pico boards have been used successfully in flights. The voltage regulators on the clones and smaller rp2040 boards are problematic during slow voltage rises at sunrise, but are fine for ground based AC powered applications)
 
