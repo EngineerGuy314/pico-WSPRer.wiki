@@ -334,6 +334,7 @@ You can modify the sourcecode and directly set the telem_vals_and_ranges array w
   -  3: Dallas OneWire temp 1, 2 (and signs)  (max 120,1,120,1)
   -  4: Dallas OneWire temp 3, 4 (and signs)  (max 120,1,120,1)
   -  5: High precision 10 character Maidenhead Grid
+  -  6: Solar volts when idle and when Txing (in hundreths) Minutes since boot (in 10 minute increments) Minutes since GPS lock (in 20 min increments)
 
 (analog values are sent as volt-hundreths, so the max value seen will be about 330. However, if reading ADC3 (which is connected to VBAT via a 3:1 voltage divider) the reading is automatically multiplied by 3. ie a 4.5 Volt battery voltage will be read as 450 if reading ADC3)
 
@@ -365,9 +366,16 @@ For DEXT type 5 (high resolution position) the extended telemetry configuration 
 { "name": "since_gps_lock",  "unit": "minutes",  "lowValue":   0,  "highValue":     1000,  "stepSize":  10 },
 ```
 ![x](https://github.com/user-attachments/assets/b896a2f2-23f7-4a99-a6f1-e69769c42975)
+NOTE: [EXPERIMENTAL, not fully working] You can use the type 5 DEXT in combination with [TWITS](https://github.com/EngineerGuy314/TWITS) to plot the flight position, in high resolution, on amateur.sondehub.org. TWITS will plot the regular position (6 character grid resolution) in addition to the high resolution (10 character maidenhead grid) on sondehub as two separate ballons. First one will use the channel number as suffix, 2nd one will append an additional 'e' to the suffic to denote Extended resolution. TWITS only looks in the first of the 3 available DEXT slots for the extended resolution positions, so your DEXT config must be "5xx".
 
+For DEXT type 6 (misc voltages and times, see above) the extended telemetry configuration on the traquito site looks like this:
 
-NOTE: You can use the type 5 DEXT in combination with [TWITS](https://github.com/EngineerGuy314/TWITS) to plot the flight position, in high resolution, on amateur.sondehub.org. TWITS will plot the regular position (6 character grid resolution) in addition to the high resolution (10 character maidenhead grid) on sondehub as two separate ballons. First one will use the channel number as suffix, 2nd one will append an additional 'e' to the suffic to denote Extended resolution. TWITS only looks in the first of the 3 available DEXT slots for the extended resolution positions, so your DEXT config must be "5xx".
+```
+{ "name": "VoltsIdle",      "unit": "V",  "lowValue":   0, "highValue": 500,    "stepSize": 1 },
+{ "name": "VoltsTx",    "unit": "V",  "lowValue":   0, "highValue": 500,    "stepSize": 1 },
+{ "name": "MinsSinceBoot",   "unit": "mins",  "lowValue":   0, "highValue": 600,    "stepSize": 10 },
+{ "name": "MinsSinceGPS",       "unit": "mins",  "lowValue":   0, "highValue": 600,    "stepSize": 20 },
+```
 
 Pi Pico 2
 ----------
