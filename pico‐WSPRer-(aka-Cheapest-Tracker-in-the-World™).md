@@ -169,7 +169,7 @@ Operational Details
 Download FW or Compile it Yourself
 -----------------
 
-1. To use the PRE-COMPILED firmware download it by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/main/build/pico-WSPRer.uf2) for the original version or [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/multi-band/build/pico-WSPRer.uf2) for the multi-band version and then skip to step 8. To compile it yourself follow steps 2-7.
+1. To use the PRE-COMPILED firmware download it by clicking [here](https://github.com/EngineerGuy314/pico-WSPRer/raw/main/build/pico-WSPRer.uf2)  and then skip to step 8. To compile it yourself follow steps 2-7.
 
 2. Install the Raspberry Pi Pico SDK and "pico extras". This will depend on your environment. Here are the steps I followed on a fresh install of Debian on a Raspberry Pi 3:
 ```sudo apt-get update
