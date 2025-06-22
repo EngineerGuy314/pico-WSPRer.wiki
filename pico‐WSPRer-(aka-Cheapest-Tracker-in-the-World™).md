@@ -361,12 +361,12 @@ The units and values and limits depend on how you configure your own custom tele
 For DEXT type 5 (high resolution position) the extended telemetry configuration on the traquito site looks like this:
 
 ```
-{ "name": "grid_char7",   "unit": "alpha",   "lowValue":   0,    "highValue": 23,    "stepSize": 1   },
-{ "name": "grid_char8",   "unit": "alpha",    "lowValue":   0,    "highValue":    23,    "stepSize":  1 },
-{ "name": "grid_char9",   "unit": "digit",      "lowValue":   0,    "highValue":   9,    "stepSize":  1 },
-{ "name": "grid_char10",  "unit": "digit",      "lowValue":   0,  "highValue":     9,  "stepSize":  1 },
-{ "name": "since_boot",   "unit": "minutes",    "lowValue":   0,  "highValue":     1000,  "stepSize":  10 },
-{ "name": "since_gps_lock",  "unit": "minutes",  "lowValue":   0,  "highValue":     1000,  "stepSize":  10 },
+{ "name": "grid_char7",   "unit": "digit",   "lowValue":   0,    "highValue": 9,    "stepSize": 1   },
+{ "name": "grid_char8",   "unit": "digit",    "lowValue":   0,    "highValue":    9,    "stepSize":  1 },
+{ "name": "grid_char9",   "unit": "alpha",      "lowValue":   0,    "highValue":   23,    "stepSize":  1 },
+{ "name": "grid_char10",  "unit": "alpha",      "lowValue":   0,  "highValue":     23,  "stepSize":  1 },
+{ "name": "since_boot",   "unit": "minutes10",    "lowValue":   0,  "highValue":     100,  "stepSize":  1 },
+{ "name": "since_gps_lock",  "unit": "minutes10",  "lowValue":   0,  "highValue":     100,  "stepSize":  1 },
 ```
 ![x](https://github.com/user-attachments/assets/b896a2f2-23f7-4a99-a6f1-e69769c42975)
 NOTE: [EXPERIMENTAL, not fully working] You can use the type 5 DEXT in combination with [TWITS](https://github.com/EngineerGuy314/TWITS) to plot the flight position, in high resolution, on amateur.sondehub.org. TWITS will plot the regular position (6 character grid resolution) in addition to the high resolution (10 character maidenhead grid) on sondehub as two separate ballons. First one will use the channel number as suffix, 2nd one will append an additional 'e' to the suffic to denote Extended resolution. TWITS only looks in the first of the 3 available DEXT slots for the extended resolution positions, so your DEXT config must be "5xx".
