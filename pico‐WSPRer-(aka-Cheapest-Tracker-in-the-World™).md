@@ -239,7 +239,7 @@ Most of the settings are self explanatory and described in the "Configuration an
   -  8: display ALL serial input from GPS module
 - custom PCB IO mappings: Set to zero if you assemble the tracker from Pi Pico and separate GPS module, per the schematics. Set to '1' if using a custom PCB based on the gerber files in /PCB 
 -Telemetry config: (see section on extended telemetry)
--~~Datalog mode: not really used for pico ballooning. It spends most of its time in low power mode (only 2mA) and wakes up every 20 minutes to record the full GPS coordinates, temperature and battery voltage to nonvolatile flash memory (1MB total). No RF transmition~~ (currently removed for simplicity)
+- ~~Datalog mode: not really used for pico ballooning. It spends most of its time in low power mode (only 2mA) and wakes up every 20 minutes to record the full GPS coordinates, temperature and battery voltage to nonvolatile flash memory (1MB total). No RF transmition~~ (currently removed for simplicity)
 - ~~Battery (low power) mode: If set to '1' it will transmit only once per hour, and spend the rest of the time in sleep mode (with RTC still enabled). Current draw is about 2mA in Rp2040 sleep mode with RTC. Can't do better without an external interrupt source...~~ (currently removed for simplicity)
 - ~~secret band Hopping mode: not fully tested yet, and has many limitations. It transmits U4B packets on both 20M and 10M.~~ (currently removed for simplicity)
 - Telemetry: See section on Extended-Telemetry. set to --- (three dashes) to disable
