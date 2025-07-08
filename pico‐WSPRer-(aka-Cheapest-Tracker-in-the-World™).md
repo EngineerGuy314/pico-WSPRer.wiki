@@ -57,7 +57,7 @@ Index
 Overview
 --------
 
-The WSPR tracker uses a Raspberry Pi Pico (or RP2040) to generate RF power, driving four GPIO pins (paralleled and antiphase) to feed a half-wave dipole antenna trimmed for 20M. The altitude and 6-character maidenhead grid are calculated from GPS data and transmitted along with the callsign. Solar array voltage and RP2040 temperature are also sent as telemetry. The RF power in the 14 MHz (20 meter) band generated  by the RP2040 is approximately 10 mW.
+The WSPR tracker uses a Raspberry Pi Pico (or RP2040) to generate RF power, driving four GPIO pins (paralleled and antiphase) to feed a half-wave dipole antenna trimmed for the selected HF band. The altitude and 6-character maidenhead grid are calculated from GPS data and transmitted along with the callsign. Solar array voltage and RP2040 temperature are also sent as telemetry. The RF power generated  by the RP2040 is approximately 10 mW.
 
 How is this possible
 --------
@@ -76,7 +76,7 @@ An excellent explanation of this method has been put together by Jakub Serych at
 
 As of January 2025, the project has switched to an amazing library created by Kazu https://github.com/kaduhi/pico-fractional-pll which utilizes an ingenious method of using the rp2040's internal PLL as a very clean and accurate RF generator.
 
-By default this project transmits on the 20M WSPR band only ~~, but there is an experimental band-hopping mode that does broadcasts both the 10M and 20M bands every 10 minutes~~. Thanks to Kevin AD6Z there is also now a multi-band branch that lets the user select the 20, 17, 15, 12 or 10 meter bands. If compiling the program yourself you can theoretically use any output frequency (up to about 144Mhz) by changing lines 127-130 in main.c. But functionality has only been tested on 10 and 20 meter.
+By default this project transmits on the 20M WSPR band, and has been extensively tested there. But it is also possible to select most common ham bands between 6 and 40 Meter.
 
 Features
 --------
@@ -117,15 +117,15 @@ Balloon trackers expand on the standard WSPR message format by using either the 
 
 The Zachek protocol is essentially the standard WSPR "Type 3" message that conveys a suffix after the callsign and  a full 6 character maidenhead grid location. The Zachtek protocol build on the Type-3 format by also encoding the altitude into the power fields of the messages.
 
-The U4B protocol first sends a standard WSPR Type-1 messages with callsign and 4 character maidenhead, followed by a second message containing the last two maidenhead characters, altitude, temperature, knots, solar panel voltage and a GPS-valid bit.
+The U4B protocol (aka standard telemetry) was developed by Hans Summers (G0UPL) and first sends a standard WSPR Type-1 messages with callsign and 4 character maidenhead. A 2nd message is then sent containing the last two maidenhead characters, altitude, temperature, knots, solar panel voltage and a GPS-valid bit. 
 
 This tracker expands on the U4B protocol slightly by sending the number of satellites in view (as reported by the GPS module) in the knots field instead of speed. (because of encoding reasons, the number displayed is twice its value. i.e. if the tracking websites show your tracker reporting 20 knots, it means that it is seeing 10 satellites). Actual speed of the balloon is inferred by change in position over time anyway.
 
-This tracker is unique in that it can be configured for either one, or, it can even do both sequentially (ie transmit Zachtek during minutes 0-3, followed by U4B during minutes 4-7).
+This tracker is unique in that it can be configured for either U4B or Zachtek protocol.
 
-Each protocol has its pros and cons, and using both simultaneously covers all the bases.
+Each protocol has its pros and cons.
 
-The U4B conveys the most information, but it requires choosing an unused "channel" beforehand. You should also reserve the channel you plan to use by entering your flight details at http://lu7aa.org/wsprset.asp. Proper decoding of U4B is a little more difficult in adverse situations, because both packets must fall into the same frequency channel.
+The U4B conveys the most information, but it requires choosing an unused "channel" beforehand. You should also reserve the channel you plan to use by entering your flight details at https://traquito.github.io/channelmap and/or http://lu7aa.org/wsprset.asp. Proper decoding of U4B is a little more difficult in adverse situations, because both packets must fall into the same frequency channel.
 
 The Zachtek protocol does not require any channel reservation, and is perhaps a little more robust to be decoded. But it does not include temperature or voltage readings.
 
@@ -192,8 +192,6 @@ Download FW or Compile it Yourself
 
 4. cd pico-WSPRer. 
 
-4.5. To use the new multi-band branch by Kevin AD6Z: git checkout multi-band
-
 5. ./clean.sh  (only needed the first time you compile)
 
 6. ./build.sh
@@ -202,7 +200,7 @@ Download FW or Compile it Yourself
 
 8. Power up pico with BOOTSEL held, copy the .uf2 file into the Pico when it shows up as a jumpdrive.
 
-9. If you want to use the U4B protocol, go to https://traquito.github.io/channelmap/ to find an open channel. Before flight, make sure to register the channel you will be using by entering your flight details at http://lu7aa.org/wsprset.asp. 
+9. If you want to use the U4B protocol, go to https://traquito.github.io/channelmap/ to find an open channel. Before flight, make sure to register the channel on the traquito site or at http://lu7aa.org/wsprset.asp. 
 
 10. Connect to pico with a USB cable and a terminal program such as Putty. Hit any key to access setup menu. Configure your callsign and telemetry channel details from step 7. 
 
@@ -325,7 +323,7 @@ Extended Telemetry
 
 This tracker uses the version of extended telemetry documented here**: https://traquito.github.io/pro/telemetry/extended/
 
-This is referred to as "DEXT" (Documented EXtended Telemetry).
+This is referred to as "DEXT", which is an acronym for "Documented EXtended Telemetry" or "Doug's EXtended Telemetry".
 
 After the first two U4B style packets are sent, up to 3 more DEXT messages can be sent each period.
 
@@ -354,11 +352,11 @@ The options minutes-since-boot, and minutes-since-GPS-fix-aquired are useful for
   -  only step size of 1 is supported
   -  DEXT allows for up to 5 extended telemetry messages per 10 minutes. But to maintain tracking capability on multiple sites, a set of 2 U4B style WSPR messages must always be sent each 10 minutes, so you are limited to 3 DEXT messages per period (slots 2,3 and 4).
 
-In order to view the results of Extended Telemetry you must carefully setup your tracking on https://traquito.github.io by clicking the "gear" icon. In this example, my DEXT configuration was set to "00-" which means type-0 custom message for the first two slots, and nothing for the last slot.
+In order to view the results of Extended Telemetry you must carefully setup your tracking on https://traquito.github.io by clicking the "gear" icon. In this example, my DEXT configuration was set to "00-" which means type-0 custom message for the first two slots, and nothing for the last slot. Eventually the [TWITS](https://github.com/EngineerGuy314/TWITS) project will be able to decode DEXT and post results to sondehub.
 
 ![traq](https://github.com/user-attachments/assets/3c97cc36-3c12-48d7-a113-008b79e39fb5)
 
-The units and values and limits depend on how you configure your own custom telemetry. If you use one of the 5 pre-defined Extended Telemetry packets in pico-WSPRer, the units and values are documented at the end of Main.C, and also here:
+The units and values and limits depend on how you configure your own custom telemetry. If you use one of the pre-defined Extended Telemetry packets in pico-WSPRer, the units and values are documented at the end of Main.C, and also here:
 
 ![units](https://github.com/user-attachments/assets/b7958d25-cac1-4d77-92f2-f0c352dfa351)
 
@@ -373,7 +371,7 @@ For DEXT type 5 (high resolution position) the extended telemetry configuration 
 { "name": "since_gps_lock",  "unit": "minutes10",  "lowValue":   0,  "highValue":     100,  "stepSize":  1 },
 ```
 ![x](https://github.com/user-attachments/assets/b896a2f2-23f7-4a99-a6f1-e69769c42975)
-NOTE: [EXPERIMENTAL, not fully working] You can use the type 5 DEXT in combination with [TWITS](https://github.com/EngineerGuy314/TWITS) to plot the flight position, in high resolution, on amateur.sondehub.org. TWITS will plot the regular position (6 character grid resolution) in addition to the high resolution (10 character maidenhead grid) on sondehub as two separate ballons. First one will use the channel number as suffix, 2nd one will append an additional 'e' to the suffic to denote Extended resolution. TWITS only looks in the first of the 3 available DEXT slots for the extended resolution positions, so your DEXT config must be "5xx".
+NOTE: [EXPERIMENTAL] You can use the type 5 DEXT in combination with [TWITS](https://github.com/EngineerGuy314/TWITS) to plot the flight position, in high resolution, on amateur.sondehub.org. TWITS will plot the regular position (6 character grid resolution) in addition to the high resolution (10 character maidenhead grid) on sondehub as two separate ballons. First one will use the channel number as suffix, 2nd one will append an additional 'e' to the suffic to denote Extended resolution. TWITS only looks in the first of the 3 available DEXT slots for the extended resolution positions, so your DEXT config must be "5xx".
 
 For DEXT type 6 (misc voltages and times, see above) the extended telemetry configuration on the traquito site looks like this:
 
@@ -408,13 +406,13 @@ When the GPS module obtains a fix, the PPS output is examined and a frequency co
 Unfortunately, when the pico is xmitting RF the interference can easily overwhelm the sensitive GPS receiver. The pico temperature always rises a couple degrees when transmission begins, and as it does for a minute or two the output frequency drifts enough to make reception of the first transmission unreadable. 
 
 It is very important to use a 
-dipole (not monopole) for the GPS receive antenna. This design has proven to work well, and not lose GPS lock even while transmitting. It has a total dipole lenth of 94 mm, and an approx 1 inch section of twisted feedline to act as a crude impedance match:
+dipole (not monopole) for the GPS receive antenna. This design has proven to work well, and not lose GPS lock even while transmitting. It has a total dipole lenth of 94 mm, and an approx 1 inch section of twisted feedline to act as a crude impedance match. The feedline section is important to keep the dipole as far away as possible from the groundplane and solar cells. A slightly bent "V" shape also seems to improve reception.
 
 ![GP_ant](https://github.com/user-attachments/assets/adc12307-17a4-49f1-b663-7ebaf5d4e95a)
 
-Another simple mitigation is to pre-heat the board before the transmissions start, which can be done by scheduling a non-critical Extended-Telemetry message in the slot before the main transmissions begin.  So for instance, a DEXT telemetry configuration of "0-0" is very effective. It means that after the regular Callsign and basic-telemetry packets are sent, a "type-0" Extended telemetry is sent, followed by nothing, and finally another type-0 Extended telemetry before the process begins again. If GPS reception drops during transmission, the second Extended-telemetry transmission acts to pre-warm the pico before the important callsign packet. The gap ('-') in between Extended telemetry packets provides some downtime between transmissions to let the GPS receiver re-acquire lock. The 2nd extended telemetry may not always be reliably received, but you should have a stable frequency for the main transmissions (and at least for the first Extended Telemetry).
+Another possible mitigation is to pre-heat the board before the transmissions start, which can be done by scheduling a non-critical Extended-Telemetry message in the slot before the main transmissions begin.  So for instance, a DEXT telemetry configuration of "0-0" is very effective. It means that after the regular Callsign and basic-telemetry packets are sent, a "type-0" Extended telemetry is sent, followed by nothing, and finally another type-0 Extended telemetry before the process begins again. If GPS reception drops during transmission, the second Extended-telemetry transmission acts to pre-warm the pico before the important callsign packet. The gap ('-') in between Extended telemetry packets provides some downtime between transmissions to let the GPS receiver re-acquire lock. The 2nd extended telemetry may not always be reliably received, but you should have a stable frequency for the main transmissions (and at least for the first Extended Telemetry).
 
-There are several other methods of reducing electrical noise and improving thermal stability, as documented by HB9TUP:
+There are several other methods of reducing electrical noise and improving thermal stability, as kindly documented by HB9TUP:
 
 ![Untitled-1](https://github.com/user-attachments/assets/06d0d77e-dc89-41b5-ae09-c834b8328c44)
 
@@ -458,4 +456,4 @@ Prevention of the Chimney Effect
 Disclaimer
 ----------
 
-DISCLAIMER: This project transmits on the 20 meter ham radio band: you must have an appropriate amateur radio license to do so legally. Also, toggling a microcontroller IO pin theoretically generates a square wave, which theoretically has an infinite number of high order harmonics. However, RP2040 io pin circuitry is not particularly efficient at generating very high RF energy. Furthermore, the dipole antenna is trimmed to be resonant at 14.1Mhz and does not do a very good job at radiating anything else. During testing the amount of RF energy actually emitted outside of the passband was well within limits. You are encouraged to perform your own testing and utilize additional filtering as needed to meet your local regulations.
+DISCLAIMER: This project transmits on amatuer ham radio bands: you must have an appropriate amateur radio license to do so legally. Also, toggling a microcontroller IO pin theoretically generates a square wave, which theoretically has an infinite number of high order harmonics. However, RP2040 io pin circuitry is not particularly efficient at generating very high RF energy. Furthermore, the dipole antenna is trimmed to be resonant at yoru desired band and does not do a very good job at radiating anything else. During testing the amount of RF energy actually emitted outside of the passband was well within limits. You are encouraged to perform your own testing and utilize additional filtering as needed to meet your local regulations.
