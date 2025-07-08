@@ -243,6 +243,7 @@ Most of the settings are self explanatory and described in the "Configuration an
 - ~~Battery (low power) mode: If set to '1' it will transmit only once per hour, and spend the rest of the time in sleep mode (with RTC still enabled). Current draw is about 2mA in Rp2040 sleep mode with RTC. Can't do better without an external interrupt source...~~ (currently removed for simplicity)
 - ~~secret band Hopping mode: not fully tested yet, and has many limitations. It transmits U4B packets on both 20M and 10M.~~ (currently removed for simplicity)
 - Telemetry: See section on Extended-Telemetry. set to --- (three dashes) to disable
+
 Schematics
 ----------
 
