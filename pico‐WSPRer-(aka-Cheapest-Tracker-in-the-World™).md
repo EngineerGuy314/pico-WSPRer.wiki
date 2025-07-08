@@ -218,6 +218,15 @@ Most of the settings are self explanatory and described in the "Configuration an
 - Callsign: Maximium of 6 characters. no prefixes, suffixes, or slashes allowed
 - Suffix: Enter a '-' (minus sign or dash)  to disable Zachtek mode. It will only transmit U4B protocol. To use Zachtek mode, enter a single digit numeric suffix to be appended to your callsign. A special case is if you enter the letter X for suffix. This will do the Zachtek (type1/type3) messages but will not append anything to your callsign.
 - U4B channel number: obtained from https://traquito.github.io/channelmap/. only needed if using U4B protocol. To disable U4B protocol (and only use Zachtek) enter a "--" (double minus) for Id13.
+- Band: Select the output band (frequency) by enterring a single letter. Currently the valid options are:
+  -  F: 40 Meter
+  -  G: 30 Meter
+  -  H: 20 Meter (default and recommended)
+  -  I: 17 Meter
+  -  J: 15 Meter
+  -  K: 12 Meter
+  -  L: 10 Meter
+  -  M: 6 Meter
 - Verbosity (of debug messages on terminal): IT IS RECOMMENDED TO SET VERBOSITY TO 3 OR LOWER BEFORE FLIGHT!
   -  0: none
   -  1: temp/volts every second, message if no gps
