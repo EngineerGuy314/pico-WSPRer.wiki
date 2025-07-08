@@ -213,7 +213,7 @@ Download FW or Compile it Yourself
 User Setup Menu
 ----------
 If plugged into a computer while running the pico will emulate a serial port. Connect to that port with Putty, HyperTerminal etc and you will see debug messages (unless verbosity was set to zero). press any key in the terminal and you will see this screen:
-![main](https://github.com/user-attachments/assets/53e47500-8375-4e06-b12b-d1de0aa52859)
+![2025-07-08_8-14-50](https://github.com/user-attachments/assets/17308e6a-6b2c-4111-93c5-690cea4ea5bc)
 Most of the settings are self explanatory and described in the "Configuration and Use" section above.
 - Callsign: Maximium of 6 characters. no prefixes, suffixes, or slashes allowed
 - Suffix: Enter a '-' (minus sign or dash)  to disable Zachtek mode. It will only transmit U4B protocol. To use Zachtek mode, enter a single digit numeric suffix to be appended to your callsign. A special case is if you enter the letter X for suffix. This will do the Zachtek (type1/type3) messages but will not append anything to your callsign.
