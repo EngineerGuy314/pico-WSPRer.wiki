@@ -381,6 +381,13 @@ For DEXT type 6 (misc voltages and times, see above) the extended telemetry conf
 { "name": "MinsSinceBoot",   "unit": "mins",  "lowValue":   0, "highValue": 600,    "stepSize": 10 },
 { "name": "MinsSinceGPS",       "unit": "mins",  "lowValue":   0, "highValue": 600,    "stepSize": 20 },
 ```
+For DEXT type 7 (high resolution GPS lock/loss times) the extended telemetry configuration on the traquito site looks like this:
+
+```
+{ "name": "since_lock",     "unit": "secs",   "lowValue":   0,    "highValue": 3600,    "stepSize": 1   },
+{ "name": "since_loss",      "unit": "secs",    "lowValue":   0,    "highValue":    3600,    "stepSize":  1   },
+{ "name": "since_boot_tens",      "unit": "mins",    "lowValue":   0,    "highValue":    36,    "stepSize":  1   },
+```
 
 Pi Pico 2
 ----------
