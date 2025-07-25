@@ -314,6 +314,17 @@ Rev 2 of the PCB: (only 2.1 grams after snapping off the USB-C connector!)
 Rev 3 of the PCB: (heavier at 2.4 grams due to ideal diodes and boost converter)
 ![1](https://github.com/user-attachments/assets/cb6ae76a-5c6d-4d51-9649-376b0d0e6f25)
 
+Rev 7 of the PCB includes an onboard "chip" antenna for GPS reception and the board has been extensively restructured to keep the RF output pin as far as possible from it. Weight of the board even with antenna is only 2.5 gram! 
+
+![rev7](https://github.com/user-attachments/assets/321b437f-1d9e-4d2d-b048-55d6f4fba930)
+
+
+No longer bothering with breakaway USB connector, just temporarily solder a cable or make a pogo type programming plug. The LDO linear regulator is now onboard (as opposed to on the breakaway) so tracker can be powered from any power source (sources > 3.3V connect to the +5V pin, sources < 3.3 connect to VBUS and get boosted, and triple panel solar arrays connect to S1,s2,s3.
+
+
+![usb_con](https://github.com/user-attachments/assets/acce697e-8b96-4971-bed7-e9b3fa069cea)
+
+
 
 
 NOTE: The custom PCB uses the same exact binary as the original Pi Pico, but in the user config menu you must change "custom Pcb mode IO mappings" from 0 to 1.
