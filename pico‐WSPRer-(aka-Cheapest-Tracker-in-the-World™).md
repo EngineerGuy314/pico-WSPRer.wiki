@@ -322,7 +322,10 @@ Rev 7 of the PCB includes an onboard "chip" antenna for GPS reception and the bo
 No longer bothering with breakaway USB connector, just temporarily solder a cable or make a pogo type programming plug. The LDO linear regulator is now onboard (as opposed to on the breakaway) so tracker can be powered from any power source (sources > 3.3V connect to the +5V pin, sources < 3.3 connect to VBUS and get boosted, and triple panel solar arrays connect to S1,s2,s3.
 
 
+
 ![usb_con](https://github.com/user-attachments/assets/acce697e-8b96-4971-bed7-e9b3fa069cea)
+
+![v7](https://github.com/user-attachments/assets/8d9ee7ce-f07f-412b-b7ef-c85cda6e524c)
 
 
 
