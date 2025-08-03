@@ -481,8 +481,11 @@ Hydrogen is commonly considered superior to Helium. It is more buoyant, and sinc
 
 Another option is generating hydrogen from water through electrolysis. Small PEM (proton exchange membrane) electrolysis cells are available for as low as $40 on aliexpress and can produce enough gas for a picoballoon flight in about 16 hours. Some pictures of my first setup:
 
-
-
+![Photo Aug 02 2025, 7 00 45 PM](https://github.com/user-attachments/assets/25bb25ac-7560-4907-b225-30a3438a269e)
+![Photo Aug 02 2025, 6 58 17 PM](https://github.com/user-attachments/assets/4f9de923-1b92-4592-8e5a-bd9bb9b168a8)
+![Photo Aug 02 2025, 6 58 31 PM](https://github.com/user-attachments/assets/715bc6c9-ceb1-444a-8896-55b6ea55e3f1)
+![Photo Aug 02 2025, 6 59 10 PM](https://github.com/user-attachments/assets/4b4065b1-96e8-4417-8d46-45aaf09870bd)
+![Photo Aug 02 2025, 7 01 18 PM](https://github.com/user-attachments/assets/d64bbe0b-ff97-4aa0-ad4c-2fa150a4c357)
 
 Disclaimer
 ----------
