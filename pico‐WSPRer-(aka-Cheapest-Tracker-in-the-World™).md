@@ -52,7 +52,9 @@ Index
 
 17.  [GPS loss mitigation](#GPS-loss-mitigation)
 
-18.  [Disclaimer](#disclaimer)
+18.  [Hydrogen generation](#Hydrogen-generation)
+
+19.  [Disclaimer](#disclaimer)
 
 Overview
 --------
@@ -470,6 +472,14 @@ Prevention of the Chimney Effect
 ![Untitled-5](https://github.com/user-attachments/assets/e11c4b2f-19ce-43ee-943e-643ba1eff626)
 
 
+
+
+Hydrogen generation
+----------
+
+Hydrogen is commonly considered superior to Helium. It is more buoyant, and since there is a finite amount of Helium in the earth it sometimes difficult and expensive to obtain. Hydrogen is available at industrial gas suppliers such as Airgas and Praxair, but they may be reluctant to sell to individuals and it is not cheap, especially factoring in tank rental, regulator etc. You can make your own hydrogen with drain cleaner and aluminum foil, which is cheap, but its dangerous messy and the resultant gas has high moisture content.
+
+Another option is generating hydrogen from water through electrolysis. Small PEM (proton exchange membrane) electrolysis cells are available for as low as $40 on aliexpress and can produce enough gas for a picoballoon flight in about 16 hours. Some pictures of my first setup:
 
 
 
