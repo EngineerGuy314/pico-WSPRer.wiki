@@ -495,6 +495,10 @@ Another option is generating hydrogen from water through electrolysis. Small PEM
 ![Photo Aug 02 2025, 6 59 10 PM](https://github.com/user-attachments/assets/4b4065b1-96e8-4417-8d46-45aaf09870bd)
 ![Photo Aug 02 2025, 7 01 18 PM](https://github.com/user-attachments/assets/d64bbe0b-ff97-4aa0-ad4c-2fa150a4c357)
 
+Upgraded to a larger 300ml cell that draws 20 amps:
+
+![300ml](https://github.com/user-attachments/assets/08dbdc23-984b-47c9-9536-cb8e5217a7cb)
+![gas dryer](https://github.com/user-attachments/assets/402c1353-8fd7-4a59-a6d2-50caa4fda807)
 
 Disclaimer
 ----------
