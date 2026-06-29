@@ -412,6 +412,11 @@ For DEXT type 8 (misc GPS stats) the extended telemetry configuration on the tra
 { "name": "seconds_for_1st_aquisition","unit": "Count","lowValue":   0, "highValue": 1800,    "stepSize": 1 },
 { "name": "Vbus",   "unit": "mV",  "lowValue":   0, "highValue": 900,    "stepSize": 1 },
 ```
+For DEXT type 9 extended resolution position (the full 10 character maidenhead location) is sent in a format that can be natively decoded on wsprtv.com. Example URL and config on wsprtv.com for callsign AB1ABC on ch 1 and DEXT 9-- is shown:
+
+https://wsprtv.com?cs=AB1ABC&ch=1&band=20m&start_date=2026-05-16&ct_dec=ct,s:2_240:t100,240:t101,101:0:10,101:0:10&ct_labels=min_since_boot,min_since_GPS_aquis
+
+<img width="981" height="467" alt="a" src="https://github.com/user-attachments/assets/07a1eaab-2f85-4448-9c2a-873a996a8e8f" />
 
 Pi Pico 2
 ----------
