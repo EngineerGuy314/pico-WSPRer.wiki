@@ -387,7 +387,7 @@ For DEXT type 5 (high resolution position) the extended telemetry configuration 
 { "name": "since_gps_lock",  "unit": "minutes10",  "lowValue":   0,  "highValue":     100,  "stepSize":  1 },
 ```
 ![x](https://github.com/user-attachments/assets/b896a2f2-23f7-4a99-a6f1-e69769c42975)
-NOTE: [EXPERIMENTAL] You can use the type 5 DEXT in combination with [TWITS](https://github.com/EngineerGuy314/TWITS) to plot the flight position, in high resolution, on amateur.sondehub.org. TWITS will plot the regular position (6 character grid resolution) in addition to the high resolution (10 character maidenhead grid) on sondehub as two separate ballons. First one will use the channel number as suffix, 2nd one will append an additional 'e' to the suffic to denote Extended resolution. TWITS only looks in the first of the 3 available DEXT slots for the extended resolution positions, so your DEXT config must be "5xx".
+NOTE: [EXPERIMENTAL] ~~You can use the type 5 DEXT in combination with [TWITS](https://github.com/EngineerGuy314/TWITS) to plot the flight position, in high resolution, on amateur.sondehub.org. TWITS will plot the regular position (6 character grid resolution) in addition to the high resolution (10 character maidenhead grid) on sondehub as two separate ballons. First one will use the channel number as suffix, 2nd one will append an additional 'e' to the suffic to denote Extended resolution. TWITS only looks in the first of the 3 available DEXT slots for the extended resolution positions, so your DEXT config must be "5xx".~~
 
 For DEXT type 6 (misc voltages and times, see above) the extended telemetry configuration on the traquito site looks like this:
 
